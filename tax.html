@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ট্যাক্স - PosDessing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/pos.css">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { violet: { 50: '#F5F3FF', 100: '#EDE9FE', 200: '#DDD6FE', 300: '#C4B5FD', 400: '#A78BFA', 500: '#8B5CF6', 600: '#7C3AED', 700: '#6D28D9', 800: '#5B21B6', 900: '#4C1D95' } } } } }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+    <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-white border-r border-violet-100 z-50 transition-all duration-300 -translate-x-full lg:translate-x-0 shadow-xl shadow-violet-500/5">
+        <div class="h-20 flex items-center gap-3 px-6 border-b border-violet-100 bg-gradient-to-r from-violet-600 to-purple-600">
+            <div class="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center shadow-lg">
+                <i class="fas fa-cash-register text-white text-xl"></i>
+            </div>
+            <div class="text-white">
+                <h1 class="font-bold text-xl tracking-tight">PosDessing</h1>
+                <p class="text-xs text-white/70">Sales Management</p>
+            </div>
+        </div>
+        <div class="p-5 border-b border-violet-100 bg-gradient-to-b from-violet-50/50">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-violet-500/30">র</div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white animate-pulse"></div>
+                </div>
+                <div class="flex-1">
+                    <p class="font-bold text-gray-800">রাকিব হাসান</p>
+                    <p class="text-xs text-violet-600 font-medium flex items-center gap-1"><i class="fas fa-crown"></i> Admin</p>
+                </div>
+                <button class="p-2 rounded-xl hover:bg-violet-100 text-gray-400 hover:text-violet-600 transition-all"><i class="fas fa-ellipsis-vertical"></i></button>
+            </div>
+        </div>
+        <nav class="p-4 space-y-1 overflow-y-auto h-[calc(100vh-200px)]">
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-th-large"></i> মূল মেনু</p>
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-pie w-5"></i><span>ড্যাশবোর্ড</span></a>
+                <a href="pos.html" class="nav-item"><i class="fas fa-calculator w-5"></i><span>পিওএস টার্মিনাল</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-boxes-stacked"></i> পণ্য ও স্টক</p>
+                <a href="inventory.html" class="nav-item"><i class="fas fa-warehouse w-5"></i><span>ইনভেন্টরি</span></a>
+                <a href="products.html" class="nav-item"><i class="fas fa-tags w-5"></i><span>প্রোডাক্ট</span></a>
+                <a href="suppliers.html" class="nav-item"><i class="fas fa-truck-fast w-5"></i><span>সাপ্লায়ার</span></a>
+                <a href="purchase.html" class="nav-item"><i class="fas fa-cart-plus w-5"></i><span>ক্রয়</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-users"></i> বিক্রয় ও গ্রাহক</p>
+                <a href="customers.html" class="nav-item"><i class="fas fa-users-rectangle w-5"></i><span>কাস্টমার</span></a>
+                <a href="orders.html" class="nav-item"><i class="fas fa-file-invoice w-5"></i><span>অর্ডার</span></a>
+                <a href="returns.html" class="nav-item"><i class="fas fa-rotate-left w-5"></i><span>রিটার্ন</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-wallet"></i> অ্যাকাউন্টিং</p>
+                <a href="expenses.html" class="nav-item"><i class="fas fa-money-bill-transfer w-5"></i><span>খরচ</span></a>
+                <a href="discounts.html" class="nav-item"><i class="fas fa-tags w-5"></i><span>ডিসকাউন্ট</span></a>
+                <a href="tax.html" class="nav-item active"><i class="fas fa-file-invoice-dollar w-5"></i><span>ট্যাক্স</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-chart-line"></i> রিপোর্ট</p>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-simple w-5"></i><span>রিপোর্ট</span></a>
+                <a href="audit.html" class="nav-item"><i class="fas fa-shield-halved w-5"></i><span>অডিট লগ</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-gear"></i> সেটিংস</p>
+                <a href="kds.html" class="nav-item"><i class="fas fa-fire-burner w-5"></i><span>কিচেন ডিসপ্লে</span></a>
+                <a href="branches.html" class="nav-item"><i class="fas fa-building w-5"></i><span>ব্রাঞ্চ</span></a>
+                <a href="users.html" class="nav-item"><i class="fas fa-user-shield w-5"></i><span>ইউজার ও রোল</span></a>
+                <a href="settings.html" class="nav-item"><i class="fas fa-sliders w-5"></i><span>সেটিংস</span></a>
+            </div>
+        </nav>
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-violet-100 bg-white">
+            <div class="flex items-center justify-between text-[11px] text-gray-400">
+                <span class="flex items-center gap-1"><i class="fas fa-code"></i> v1.0.0</span>
+                <span>2025 PosDessing</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="lg:ml-64 min-h-screen flex flex-col">
+        <header class="sticky top-0 z-30 glass border-b border-violet-100">
+            <div class="h-20 px-4 lg:px-8 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <button id="sidebarToggle" class="lg:hidden p-3 rounded-xl hover:bg-violet-100 text-gray-600 transition-all">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                    <div class="hidden lg:flex items-center gap-3 text-sm">
+                        <span class="text-gray-400">Home</span>
+                        <i class="fas fa-chevron-right text-xs text-gray-300"></i>
+                        <span class="font-medium text-gray-800">ট্যাক্স</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex flex-1 max-w-2xl">
+                    <div class="relative w-full">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Search..." class="w-full">
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="notifBtn" class="relative p-3 rounded-xl hover:bg-violet-100 text-gray-500 transition-all">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
+                        </button>
+                        <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-violet-100 overflow-hidden z-50">
+                            <div class="px-5 py-4 bg-gradient-to-r from-violet-600 to-purple-600 text-white flex items-center justify-between">
+                                <h3 class="font-bold">Notifications</h3>
+                                <button class="text-xs bg-white/20 px-3 py-1 rounded-full">Mark all read</button>
+                            </div>
+                            <div class="max-h-80 overflow-y-auto">
+                                <div class="p-4 border-b border-violet-50 bg-red-50/50 hover:bg-red-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-red-600"><i class="fas fa-triangle-exclamation"></i></div>
+                                        <div class="flex-1"><p class="font-semibold text-gray-800 text-sm">Low Stock Alert</p><p class="text-xs text-gray-500 mt-1">5 products below minimum stock</p><p class="text-[10px] text-gray-400 mt-2">2 hours ago</p></div>
+                                    </div>
+                                </div>
+                                <div class="p-4 border-b border-violet-50 hover:bg-violet-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600"><i class="fas fa-check-circle"></i></div>
+                                        <div class="flex-1"><p class="font-semibold text-gray-800 text-sm">New Order</p><p class="text-xs text-gray-500 mt-1">#ORD-001234 - Mohammad Ali</p><p class="text-[10px] text-gray-400 mt-2">5 minutes ago</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="hidden sm:flex p-3 rounded-xl hover:bg-violet-100 text-gray-500 items-center gap-2 text-sm transition-all"><i class="fas fa-globe"></i><span class="hidden lg:inline">EN</span></button>
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center gap-2 p-1.5 rounded-2xl hover:bg-violet-100 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg shadow-violet-500/20">র</div>
+                        </button>
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-violet-100 py-2 z-50">
+                            <div class="px-5 py-3 border-b border-violet-100"><p class="font-bold text-gray-800">রাকিব হাসান</p><p class="text-xs text-gray-500">rakib@posdessing.com</p></div>
+                            <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-gear"></i> Settings</a>
+                            <div class="border-t border-violet-100 my-1"></div>
+                            <a href="#" class="dropdown-item text-red-500 hover:bg-red-50"><i class="fas fa-right-from-bracket"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-4 lg:p-6 page-enter">
+            <div class="mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">ট্যাক্স ম্যানেজমেন্ট</h1>
+                        <p class="text-gray-500 mt-1">মূসক ৬.৩ ও ট্যাক্স কনফিগারেশন</p>
+                    </div>
+                    <button onclick="openModal('addTaxModal')" class="btn-primary"><i class="fas fa-plus"></i> নতুন ট্যাক্স</button>
+                </div>
+            </div>
+
+            <!-- BD Tax Section -->
+            <div class="card mb-6">
+                <div class="card-header bg-gradient-to-r from-violet-50 to-purple-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-purple-600 rounded-xl flex items-center justify-center text-white">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">বাংলাদেশ মূসক ৬.৩</h3>
+                            <p class="text-xs text-gray-500">NBR অনুযায়ী কনফিগারেশন</p>
+                        </div>
+                    </div>
+                    <span class="badge badge-success">সক্রিয়</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="p-4 bg-violet-50 rounded-xl text-center">
+                            <p class="text-2xl font-bold text-violet-600">৭.৫%</p>
+                            <p class="text-sm text-gray-500">মূসক রেট</p>
+                        </div>
+                        <div class="p-4 bg-emerald-50 rounded-xl text-center">
+                            <p class="text-2xl font-bold text-emerald-600">৳৩৩,২১৫</p>
+                            <p class="text-sm text-gray-500">এই মাসের সংগ্রহ</p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-xl text-center">
+                            <p class="text-2xl font-bold text-amber-600">৳১,২৫০</p>
+                            <p class="text-sm text-gray-500">সারচার্জ</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-xl text-center">
+                            <p class="text-2xl font-bold text-blue-600">১২৮</p>
+                            <p class="text-sm text-gray-500">মূসক ইনভয়েস</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-gray-600">মূসক রেট</span>
+                                <span class="font-medium">৭.৫%</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-gray-600">মূসক নম্বর (BIN)</span>
+                                <span class="font-mono">১২৩৪৫৬৭৮৯০১২</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-gray-600">সারচার্জ</span>
+                                <span class="font-medium">৳০.০০</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-gray-600">শেষ রিটার্ন</span>
+                                <span class="font-medium">১৫ এপ্রিল, ২০২৫</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-gray-600">পরবর্তী রিটার্ন</span>
+                                <span class="font-medium text-amber-600">১৫ মে, ২০২৫</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="text-gray-600">অটো রাউন্ডিং</span>
+                                <span class="font-medium">হ্যাঁ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mushak 6.3 Invoice Preview -->
+            <div class="card mb-6">
+                <div class="card-header">
+                    <h3 class="font-semibold text-gray-800">মূসক ৬.৩ ইনভয়েস উদাহরণ</h3>
+                </div>
+                <div class="card-body">
+                    <div class="border-2 border-violet-200 rounded-xl p-6 bg-white max-w-2xl mx-auto">
+                        <div class="text-center border-b-2 border-violet-200 pb-4 mb-4">
+                            <h2 class="text-xl font-bold text-gray-800">PosDessing Store</h2>
+                            <p class="text-sm text-gray-500">১২৩, মিরপুর রোড, ঢাকা-১২১৬</p>
+                            <p class="text-sm text-gray-500">BIN: 123456789012</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+                            <div><span class="text-gray-500">চালান নং:</span> <span class="font-medium">INV-2025-001234</span></div>
+                            <div><span class="text-gray-500">তারিখ:</span> <span class="font-medium">১২ মে, ২০২৫</span></div>
+                            <div><span class="text-gray-500">ক্রেতা:</span> <span class="font-medium">মোহাম্মদ আলী</span></div>
+                            <div><span class="text-gray-500">ক্রেতা BIN:</span> <span class="font-medium">-</span></div>
+                        </div>
+                        <table class="w-full text-sm mb-4">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="py-2 text-left">পণ্য</th>
+                                    <th class="py-2 text-right">পরিমাণ</th>
+                                    <th class="py-2 text-right">দাম</th>
+                                    <th class="py-2 text-right">মূল্য</th>
+                                    <th class="py-2 text-right">মূসক (৭.৫%)</th>
+                                    <th class="py-2 text-right">মোট</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-2">গার্মিক্স শার্ট</td>
+                                    <td class="py-2 text-right">২</td>
+                                    <td class="py-2 text-right">৳৮৫০</td>
+                                    <td class="py-2 text-right">৳১,৭০০</td>
+                                    <td class="py-2 text-right">৳১২৭.৫০</td>
+                                    <td class="py-2 text-right">৳১,৮২৭.৫০</td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-2">জিন্স প্যান্ট</td>
+                                    <td class="py-2 text-right">১</td>
+                                    <td class="py-2 text-right">৳১,২০০</td>
+                                    <td class="py-2 text-right">৳১,২০০</td>
+                                    <td class="py-2 text-right">৳৯০.০০</td>
+                                    <td class="py-2 text-right">৳১,২৯০.০০</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between"><span>মোট অগ্রিম কর (মূসক):</span><span class="font-medium">৳২১৭.৫০</span></div>
+                            <div class="flex justify-between font-bold text-lg border-t pt-2"><span>সম্পূর্ণ মোট:</span><span class="text-violet-600">৳৩,১১৭.৫০</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- International Taxes -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="font-semibold text-gray-800">আন্তর্জাতিক ট্যাক্স কনফিগারেশন</h3>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>দেশ</th>
+                                <th>ট্যাক্স নাম</th>
+                                <th>রেট (%)</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="flex items-center gap-2"><span class="text-xl">🇺🇸</span> USA</td>
+                                <td>Sales Tax</td>
+                                <td class="font-medium">৮.২৫%</td>
+                                <td><span class="badge badge-success">সক্রিয়</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-red-500"><i class="fas fa-toggle-off"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="flex items-center gap-2"><span class="text-xl">🇬🇧</span> UK</td>
+                                <td>VAT</td>
+                                <td class="font-medium">২০%</td>
+                                <td><span class="badge badge-success">সক্রিয়</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-red-500"><i class="fas fa-toggle-off"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="flex items-center gap-2"><span class="text-xl">🇩🇪</span> Germany</td>
+                                <td>VAT</td>
+                                <td class="font-medium">১৯%</td>
+                                <td><span class="badge badge-success">সক্রিয়</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-red-500"><i class="fas fa-toggle-off"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="flex items-center gap-2"><span class="text-xl">🇮🇳</span> India</td>
+                                <td>GST</td>
+                                <td class="font-medium">১৮%</td>
+                                <td><span class="badge badge-warning">নিষ্ক্রিয়</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-emerald-500"><i class="fas fa-toggle-on"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Tax Modal -->
+    <div id="addTaxModal" class="modal-overlay hidden">
+        <div class="modal max-w-md">
+            <div class="modal-header">
+                <h3 class="text-lg font-semibold text-gray-800">নতুন ট্যাক্স যোগ করুন</h3>
+                <button onclick="closeModal('addTaxModal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body space-y-4">
+                <div>
+                    <label class="label">দেশ</label>
+                    <select class="input">
+                        <option>বাংলাদেশ</option>
+                        <option>USA</option>
+                        <option>UK</option>
+                        <option>India</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="label">ট্যাক্স নাম</label>
+                    <input type="text" class="input" placeholder="ট্যাক্স নাম">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="label">রেট (%)</label>
+                        <input type="number" class="input" placeholder="৭.৫">
+                    </div>
+                    <div>
+                        <label class="label">টাইপ</label>
+                        <select class="input">
+                            <option>অন্তর্ভুক্ত</option>
+                            <option>বহির্ভুক্ত</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="label">সংযোগকারী টেক্সট (ঐচ্ছিক)</label>
+                    <input type="text" class="input" placeholder="যেমন: GST, VAT">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('addTaxModal')" class="btn-secondary">বাতিল</button>
+                <button class="btn-primary"><i class="fas fa-save mr-2"></i> সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/pos.js"></script>
+    <style>
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: #64748b; font-weight: 500; transition: all 0.2s; }
+        .nav-item:hover { background: #ede9fe; color: #7c3aed; }
+        .nav-item.active { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #64748b; transition: all 0.2s; }
+        .dropdown-item:hover { background: #ede9fe; color: #7c3aed; }
+        @media (max-width: 1023px) { .sidebar { position: fixed; } .sidebar.open { transform: translateX(0) !important; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .animate-slide-up { animation: slideUp 0.3s ease-out; }
+    </style>
+    <script>
+        $('#sidebarToggle').on('click', function() { $('#sidebar').toggleClass('-translate-x-full'); $('#sidebarOverlay').toggleClass('hidden'); });
+        $('#sidebarOverlay').on('click', function() { $('#sidebar').addClass('-translate-x-full'); $(this).addClass('hidden'); });
+        $('#userMenuBtn').on('click', function(e) { e.stopPropagation(); $('#userDropdown').toggleClass('hidden'); });
+        $(document).on('click', function() { $('#userDropdown').addClass('hidden'); });
+        $('#notifBtn').on('click', function(e) { e.stopPropagation(); $('#notifDropdown').toggleClass('hidden'); });
+        $(document).on('click', function() { $('#notifDropdown').addClass('hidden'); });
+        function openModal(id) { $('#' + id).removeClass('hidden').addClass('flex'); $('body').addClass('overflow-hidden'); }
+        function closeModal(id) { $('#' + id).addClass('hidden').removeClass('flex'); $('body').removeClass('overflow-hidden'); }
+        function showToast(message, type) {
+            if (!type) type = 'info';
+            const colors = { info: 'violet', success: 'emerald', warning: 'amber', error: 'red' };
+            const icons = { info: 'fa-info-circle', success: 'fa-check-circle', warning: 'fa-exclamation-triangle', error: 'fa-times-circle' };
+            const color = colors[type] || 'violet';
+            const $toast = $(`
+                <div class="fixed bottom-24 right-5 bg-white rounded-2xl shadow-2xl border border-violet-100 p-4 flex items-center gap-3 z-[100] animate-slide-up">
+                    <div class="w-10 h-10 rounded-xl bg-${color}-100 flex items-center justify-center text-${color}-600">
+                        <i class="fas ${icons[type]}"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-800">${message}</p>
+                </div>
+            `);
+            $('body').append($toast);
+            setTimeout(() => $toast.fadeOut(300, function() { $(this).remove(); }), 3000);
+        }
+        $(document).on('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'f') { e.preventDefault(); $('input[type="text"]').first().focus(); }
+            if (e.key === 'F1') { e.preventDefault(); window.location.href = 'pos.html'; }
+            if (e.key === 'Escape') { $('.fixed').addClass('hidden').removeClass('flex'); $('body').removeClass('overflow-hidden'); }
+        });
+    </script>
+</body>
+</html>

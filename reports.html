@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রিপোর্ট ও অ্যানালিটিক্স - PosDessing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chart.js/4.4.1/chart.umd.min.js">
+    <link rel="stylesheet" href="assets/css/pos.css">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { violet: { 50: '#F5F3FF', 100: '#EDE9FE', 200: '#DDD6FE', 300: '#C4B5FD', 400: '#A78BFA', 500: '#8B5CF6', 600: '#7C3AED', 700: '#6D28D9', 800: '#5B21B6', 900: '#4C1D95' } } } } }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+    <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-white border-r border-violet-100 z-50 transition-all duration-300 -translate-x-full lg:translate-x-0 shadow-xl shadow-violet-500/5">
+        <div class="h-20 flex items-center gap-3 px-6 border-b border-violet-100 bg-gradient-to-r from-violet-600 to-purple-600">
+            <div class="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center shadow-lg">
+                <i class="fas fa-cash-register text-white text-xl"></i>
+            </div>
+            <div class="text-white">
+                <h1 class="font-bold text-xl tracking-tight">PosDessing</h1>
+                <p class="text-xs text-white/70">Sales Management</p>
+            </div>
+        </div>
+        <div class="p-5 border-b border-violet-100 bg-gradient-to-b from-violet-50/50">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-violet-500/30">র</div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white animate-pulse"></div>
+                </div>
+                <div class="flex-1">
+                    <p class="font-bold text-gray-800">রাকিব হাসান</p>
+                    <p class="text-xs text-violet-600 font-medium flex items-center gap-1"><i class="fas fa-crown"></i> Admin</p>
+                </div>
+                <button class="p-2 rounded-xl hover:bg-violet-100 text-gray-400 hover:text-violet-600 transition-all"><i class="fas fa-ellipsis-vertical"></i></button>
+            </div>
+        </div>
+        <nav class="p-4 space-y-1 overflow-y-auto h-[calc(100vh-200px)]">
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-th-large"></i> মূল মেনু</p>
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-pie w-5"></i><span>ড্যাশবোর্ড</span></a>
+                <a href="pos.html" class="nav-item"><i class="fas fa-calculator w-5"></i><span>পিওএস টার্মিনাল</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-boxes-stacked"></i> পণ্য ও স্টক</p>
+                <a href="inventory.html" class="nav-item"><i class="fas fa-warehouse w-5"></i><span>ইনভেন্টরি</span></a>
+                <a href="products.html" class="nav-item"><i class="fas fa-tags w-5"></i><span>প্রোডাক্ট</span></a>
+                <a href="suppliers.html" class="nav-item"><i class="fas fa-truck-fast w-5"></i><span>সাপ্লায়ার</span></a>
+                <a href="purchase.html" class="nav-item"><i class="fas fa-cart-plus w-5"></i><span>ক্রয়</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-users"></i> বিক্রয় ও গ্রাহক</p>
+                <a href="customers.html" class="nav-item"><i class="fas fa-users-rectangle w-5"></i><span>কাস্টমার</span></a>
+                <a href="orders.html" class="nav-item"><i class="fas fa-file-invoice w-5"></i><span>অর্ডার</span></a>
+                <a href="returns.html" class="nav-item"><i class="fas fa-rotate-left w-5"></i><span>রিটার্ন</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-wallet"></i> অ্যাকাউন্টিং</p>
+                <a href="expenses.html" class="nav-item"><i class="fas fa-money-bill-transfer w-5"></i><span>খরচ</span></a>
+                <a href="discounts.html" class="nav-item"><i class="fas fa-tags w-5"></i><span>ডিসকাউন্ট</span></a>
+                <a href="tax.html" class="nav-item"><i class="fas fa-file-invoice-dollar w-5"></i><span>ট্যাক্স</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-chart-line"></i> রিপোর্ট</p>
+                <a href="reports.html" class="nav-item active"><i class="fas fa-chart-simple w-5"></i><span>রিপোর্ট</span></a>
+                <a href="audit.html" class="nav-item"><i class="fas fa-shield-halved w-5"></i><span>অডিট লগ</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-gear"></i> সেটিংস</p>
+                <a href="kds.html" class="nav-item"><i class="fas fa-fire-burner w-5"></i><span>কিচেন ডিসপ্লে</span></a>
+                <a href="branches.html" class="nav-item"><i class="fas fa-building w-5"></i><span>ব্রাঞ্চ</span></a>
+                <a href="users.html" class="nav-item"><i class="fas fa-user-shield w-5"></i><span>ইউজার ও রোল</span></a>
+                <a href="settings.html" class="nav-item"><i class="fas fa-sliders w-5"></i><span>সেটিংস</span></a>
+            </div>
+        </nav>
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-violet-100 bg-white">
+            <div class="flex items-center justify-between text-[11px] text-gray-400">
+                <span class="flex items-center gap-1"><i class="fas fa-code"></i> v1.0.0</span>
+                <span>2025 PosDessing</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="lg:ml-64 min-h-screen flex flex-col">
+        <header class="sticky top-0 z-30 glass border-b border-violet-100">
+            <div class="h-20 px-4 lg:px-8 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <button id="sidebarToggle" class="lg:hidden p-3 rounded-xl hover:bg-violet-100 text-gray-600 transition-all">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                    <div class="hidden lg:flex items-center gap-3 text-sm">
+                        <span class="text-gray-400">Home</span>
+                        <i class="fas fa-chevron-right text-xs text-gray-300"></i>
+                        <span class="font-medium text-gray-800">রিপোর্ট</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex flex-1 max-w-2xl">
+                    <div class="relative w-full">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Search..." class="w-full">
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="notifBtn" class="relative p-3 rounded-xl hover:bg-violet-100 text-gray-500 transition-all">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
+                        </button>
+                        <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-violet-100 overflow-hidden z-50">
+                            <div class="px-5 py-4 bg-gradient-to-r from-violet-600 to-purple-600 text-white flex items-center justify-between">
+                                <h3 class="font-bold">Notifications</h3>
+                                <button class="text-xs bg-white/20 px-3 py-1 rounded-full">Mark all read</button>
+                            </div>
+                            <div class="max-h-80 overflow-y-auto">
+                                <div class="p-4 border-b border-violet-50 bg-red-50/50 hover:bg-red-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-red-600"><i class="fas fa-triangle-exclamation"></i></div>
+                                        <div class="flex-1"><p class="font-semibold text-gray-800 text-sm">Low Stock Alert</p><p class="text-xs text-gray-500 mt-1">5 products below minimum stock</p><p class="text-[10px] text-gray-400 mt-2">2 hours ago</p></div>
+                                    </div>
+                                </div>
+                                <div class="p-4 border-b border-violet-50 hover:bg-violet-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600"><i class="fas fa-check-circle"></i></div>
+                                        <div class="flex-1"><p class="font-semibold text-gray-800 text-sm">New Order</p><p class="text-xs text-gray-500 mt-1">#ORD-001234 - Mohammad Ali</p><p class="text-[10px] text-gray-400 mt-2">5 minutes ago</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="hidden sm:flex p-3 rounded-xl hover:bg-violet-100 text-gray-500 items-center gap-2 text-sm transition-all"><i class="fas fa-globe"></i><span class="hidden lg:inline">EN</span></button>
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center gap-2 p-1.5 rounded-2xl hover:bg-violet-100 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg shadow-violet-500/20">র</div>
+                        </button>
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-violet-100 py-2 z-50">
+                            <div class="px-5 py-3 border-b border-violet-100"><p class="font-bold text-gray-800">রাকিব হাসান</p><p class="text-xs text-gray-500">rakib@posdessing.com</p></div>
+                            <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-gear"></i> Settings</a>
+                            <div class="border-t border-violet-100 my-1"></div>
+                            <a href="#" class="dropdown-item text-red-500 hover:bg-red-50"><i class="fas fa-right-from-bracket"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-4 lg:p-6 page-enter">
+            <div class="mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">রিপোর্ট ও অ্যানালিটিক্স</h1>
+                        <p class="text-gray-500 mt-1">বিক্রয় বিশ্লেষণ ও রিপোর্ট</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <select class="input w-auto">
+                            <option>এই মাস</option>
+                            <option>গত মাস</option>
+                            <option>এই বছর</option>
+                            <option>কাস্টম</option>
+                        </select>
+                        <button class="btn-primary"><i class="fas fa-download"></i> ডাউনলোড</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="stat-card">
+                    <div class="stat-icon bg-violet-100 text-violet-600"><i class="fas fa-sack-dollar"></i></div>
+                    <div class="stat-value mt-3">৳ ৪,৫৬,৭০০</div>
+                    <div class="stat-label">মোট বিক্রয়</div>
+                    <div class="stat-change up"><i class="fas fa-arrow-up"></i> ১৫% বেশি</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-emerald-100 text-emerald-600"><i class="fas fa-coins"></i></div>
+                    <div class="stat-value mt-3">৳ ১,২৮,৫০০</div>
+                    <div class="stat-label">মোট লাভ</div>
+                    <div class="stat-change up"><i class="fas fa-arrow-up"></i> ১২% বেশি</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue-100 text-blue-600"><i class="fas fa-receipt"></i></div>
+                    <div class="stat-value mt-3">১,২৮০</div>
+                    <div class="stat-label">মোট অর্ডার</div>
+                    <div class="stat-change up"><i class="fas fa-arrow-up"></i> ৮% বেশি</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-amber-100 text-amber-600"><i class="fas fa-ticket"></i></div>
+                    <div class="stat-value mt-3">৳ ১২,৫০০</div>
+                    <div class="stat-label">ডিসকাউন্ট</div>
+                    <div class="stat-change down"><i class="fas fa-arrow-down"></i> ৩% কম</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid lg:grid-cols-3 gap-6 mb-6">
+                <!-- Sales Chart -->
+                <div class="card lg:col-span-2">
+                    <div class="card-header">
+                        <h3 class="font-semibold text-gray-800">বিক্রয় ট্রেন্ড</h3>
+                        <div class="flex gap-2">
+                            <button class="filter-chip active">দৈনিক</button>
+                            <button class="filter-chip">সাপ্তাহিক</button>
+                            <button class="filter-chip">মাসিক</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="salesChart" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Category Distribution -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="font-semibold text-gray-800">ক্যাটেগরি ভিত্তিক বিক্রয়</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="categoryChart" height="200"></canvas>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center justify-between text-sm"><span class="flex items-center gap-2"><div class="w-3 h-3 rounded bg-violet-500"></div>শার্ট</span><span class="font-medium">৳১,২৫,০০০</span></div>
+                            <div class="flex items-center justify-between text-sm"><span class="flex items-center gap-2"><div class="w-3 h-3 rounded bg-blue-500"></div>প্যান্ট</span><span class="font-medium">৳৯৮,০০০</span></div>
+                            <div class="flex items-center justify-between text-sm"><span class="flex items-center gap-2"><div class="w-3 h-3 rounded bg-emerald-500"></div>জুতা</span><span class="font-medium">৳৮৫,০০০</span></div>
+                            <div class="flex items-center justify-between text-sm"><span class="flex items-center gap-2"><div class="w-3 h-3 rounded bg-amber-500"></div>এ্যাক্সেসরিজ</span><span class="font-medium">৳৪৮,০০০</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tables Row -->
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Top Products -->
+                <div class="card">
+                    <div class="card-header"><h3 class="font-semibold text-gray-800">টপ বিক্রিত পণ্য</h3></div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>পণ্য</th><th>বিক্রি</th><th>আয়</th><th>লাভ</th></tr></thead>
+                            <tbody>
+                                <tr><td class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-violet-100 flex items-center justify-center text-violet-600"><i class="fas fa-shirt"></i></div>গার্মিক্স শার্ট</td><td>২৫০ পিস</td><td>৳২,১২,৫০০</td><td class="text-emerald-600">৳৫০,০০০</td></tr>
+                                <tr><td class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600"><i class="fas fa-person"></i></div>জিন্স প্যান্ট</td><td>১৮০ পিস</td><td>৳২,১৬,০০০</td><td class="text-emerald-600">৳৪৫,০০০</td></tr>
+                                <tr><td class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600"><i class="fas fa-shoe-prints"></i></div>স্পোর্টস জুতা</td><td>৯৫ পিস</td><td>৳১,৭১,০০০</td><td class="text-emerald-600">৳৩৫,০০০</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="card">
+                    <div class="card-header"><h3 class="font-semibold text-gray-800">পেমেন্ট মেথড</h3></div>
+                    <div class="card-body">
+                        <canvas id="paymentChart" height="180"></canvas>
+                        <div class="grid grid-cols-3 gap-4 mt-4">
+                            <div class="text-center p-3 bg-gray-50 rounded-xl"><div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-2"><i class="fas fa-money-bill-wave text-emerald-600"></i></div><p class="font-medium text-gray-800">নগদ</p><p class="text-sm text-gray-500">৳২,৫০,০০০</p></div>
+                            <div class="text-center p-3 bg-gray-50 rounded-xl"><div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-2"><i class="fas fa-mobile text-pink-600"></i></div><p class="font-medium text-gray-800">বিকাশ</p><p class="text-sm text-gray-500">৳১,২০,০০০</p></div>
+                            <div class="text-center p-3 bg-gray-50 rounded-xl"><div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2"><i class="fas fa-credit-card text-blue-600"></i></div><p class="font-medium text-gray-800">কার্ড</p><p class="text-sm text-gray-500">৳৮৬,৭০০</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profit & Loss -->
+            <div class="card mt-6">
+                <div class="card-header"><h3 class="font-semibold text-gray-800">প্রফিট ও লস স্টেটমেন্ট</h3></div>
+                <div class="card-body">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <h4 class="font-semibold text-gray-700 border-b pb-2">আয়</h4>
+                            <div class="flex justify-between"><span>মোট বিক্রয়</span><span class="font-medium">৳৪,৫৬,৭০০</span></div>
+                            <div class="flex justify-between"><span>ডিসকাউন্ট</span><span class="text-red-500">-৳১২,৫০০</span></div>
+                            <div class="flex justify-between text-lg font-bold border-t pt-3"><span>নেট বিক্রয়</span><span class="text-violet-600">৳৪,৪৪,২০০</span></div>
+                        </div>
+                        <div class="space-y-3">
+                            <h4 class="font-semibold text-gray-700 border-b pb-2">খরচ</h4>
+                            <div class="flex justify-between"><span>পণ্য ক্রয়</span><span class="font-medium text-red-600">-৳৩,২৮,২০০</span></div>
+                            <div class="flex justify-between"><span>অপারেটিং খরচ</span><span class="font-medium text-red-600">-৳২৫,০০০</span></div>
+                            <div class="flex justify-between text-lg font-bold border-t pt-3"><span>মোট খরচ</span><span class="text-red-600">-৳৩,৫৩,২০০</span></div>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-violet-50 rounded-xl flex justify-between items-center">
+                        <span class="text-lg font-bold text-gray-800">নেট প্রফিট</span>
+                        <span class="text-2xl font-bold text-violet-600">৳৯১,০০০</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/pos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Sales Chart
+            const salesCtx = document.getElementById('salesChart').getContext('2d');
+            new Chart(salesCtx, {
+                type: 'line',
+                data: {
+                    labels: ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন'],
+                    datasets: [{
+                        label: 'বিক্রয়',
+                        data: [65000, 85000, 72000, 95000, 88000, 105000],
+                        borderColor: '#8B5CF6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+
+            // Category Chart
+            const catCtx = document.getElementById('categoryChart').getContext('2d');
+            new Chart(catCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['শার্ট', 'প্যান্ট', 'জুতা', 'এ্যাক্সেসরিজ'],
+                    datasets: [{
+                        data: [35, 28, 24, 13],
+                        backgroundColor: ['#8B5CF6', '#3B82F6', '#10B981', '#F59E0B']
+                    }]
+                },
+                options: { responsive: true, cutout: '60%' }
+            });
+
+            // Payment Chart
+            const payCtx = document.getElementById('paymentChart').getContext('2d');
+            new Chart(payCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['নগদ', 'বিকাশ', 'নগদ', 'কার্ড'],
+                    datasets: [{
+                        label: 'পরিমাণ',
+                        data: [250000, 120000, 86700, 0],
+                        backgroundColor: ['#10B981', '#EC4899', '#F59E0B', '#3B82F6']
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+        });
+    </script>
+    <style>
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: #64748b; font-weight: 500; transition: all 0.2s; }
+        .nav-item:hover { background: #ede9fe; color: #7c3aed; }
+        .nav-item.active { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #64748b; transition: all 0.2s; }
+        .dropdown-item:hover { background: #ede9fe; color: #7c3aed; }
+        @media (max-width: 1023px) { .sidebar { position: fixed; } .sidebar.open { transform: translateX(0) !important; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .animate-slide-up { animation: slideUp 0.3s ease-out; }
+    </style>
+    <script>
+        $('#sidebarToggle').on('click', function() { $('#sidebar').toggleClass('-translate-x-full'); $('#sidebarOverlay').toggleClass('hidden'); });
+        $('#sidebarOverlay').on('click', function() { $('#sidebar').addClass('-translate-x-full'); $(this).addClass('hidden'); });
+        $('#userMenuBtn').on('click', function(e) { e.stopPropagation(); $('#userDropdown').toggleClass('hidden'); });
+        $(document).on('click', function() { $('#userDropdown').addClass('hidden'); });
+        $('#notifBtn').on('click', function(e) { e.stopPropagation(); $('#notifDropdown').toggleClass('hidden'); });
+        $(document).on('click', function() { $('#notifDropdown').addClass('hidden'); });
+        function openModal(id) { $('#' + id).removeClass('hidden').addClass('flex'); $('body').addClass('overflow-hidden'); }
+        function closeModal(id) { $('#' + id).addClass('hidden').removeClass('flex'); $('body').removeClass('overflow-hidden'); }
+        function showToast(message, type) {
+            if (!type) type = 'info';
+            const colors = { info: 'violet', success: 'emerald', warning: 'amber', error: 'red' };
+            const icons = { info: 'fa-info-circle', success: 'fa-check-circle', warning: 'fa-exclamation-triangle', error: 'fa-times-circle' };
+            const color = colors[type] || 'violet';
+            const $toast = $(`
+                <div class="fixed bottom-24 right-5 bg-white rounded-2xl shadow-2xl border border-violet-100 p-4 flex items-center gap-3 z-[100] animate-slide-up">
+                    <div class="w-10 h-10 rounded-xl bg-${color}-100 flex items-center justify-center text-${color}-600">
+                        <i class="fas ${icons[type]}"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-800">${message}</p>
+                </div>
+            `);
+            $('body').append($toast);
+            setTimeout(() => $toast.fadeOut(300, function() { $(this).remove(); }), 3000);
+        }
+        $(document).on('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'f') { e.preventDefault(); $('input[type="text"]').first().focus(); }
+            if (e.key === 'F1') { e.preventDefault(); window.location.href = 'pos.html'; }
+            if (e.key === 'Escape') { $('.fixed').addClass('hidden').removeClass('flex'); $('body').removeClass('overflow-hidden'); }
+        });
+    </script>
+</body>
+</html>

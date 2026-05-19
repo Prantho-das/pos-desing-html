@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POS System - বিক্রয় পরিচালনা</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/pos.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        violet: {
+                            50: '#F5F3FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            300: '#C4B5FD',
+                            400: '#A78BFA',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                            700: '#6D28D9',
+                            800: '#5B21B6',
+                            900: '#4C1D95'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-[260px] bg-white border-r border-gray-100 z-50 transition-transform duration-300 lg:translate-x-0">
+        <!-- Logo -->
+        <div class="h-16 flex items-center gap-3 px-5 border-b border-gray-100">
+            <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-violet-500/30">
+                <i class="fas fa-cash-register text-white text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-gray-800 text-lg">PosDessing</h1>
+                <p class="text-xs text-gray-500">বিক্রয় পরিচালনা</p>
+            </div>
+            <button id="sidebarClose" class="lg:hidden ml-auto text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+
+        <!-- User Profile -->
+        <div class="px-4 py-4 border-b border-gray-100">
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                        র
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white"></div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-semibold text-gray-800 text-sm truncate">রাকিব হাসান</p>
+                    <p class="text-xs text-violet-600">Admin</p>
+                </div>
+                <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-400">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="p-3 space-y-1 overflow-y-auto" style="max-height: calc(100vh - 180px);">
+            <div class="mb-4">
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">মূল মেনু</p>
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fas fa-chart-pie nav-item-icon"></i>
+                    <span>ড্যাশবোর্ড</span>
+                </a>
+                <a href="pos.html" class="nav-item">
+                    <i class="fas fa-calculator nav-item-icon"></i>
+                    <span>পিওএস টার্মিনাল</span>
+                    <span class="ml-auto bg-violet-100 text-violet-600 text-xs font-medium px-2 py-0.5 rounded-full">F1</span>
+                </a>
+            </div>
+
+            <div class="mb-4">
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">পণ্য ও স্টক</p>
+                <a href="inventory.html" class="nav-item">
+                    <i class="fas fa-boxes-stacked nav-item-icon"></i>
+                    <span>ইনভেন্টরি</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fas fa-tags nav-item-icon"></i>
+                    <span>প্রোডাক্ট</span>
+                </a>
+                <a href="suppliers.html" class="nav-item">
+                    <i class="fas fa-truck nav-item-icon"></i>
+                    <span>সাপ্লায়ার</span>
+                </a>
+                <a href="purchase.html" class="nav-item">
+                    <i class="fas fa-cart-shopping nav-item-icon"></i>
+                    <span>ক্রয়</span>
+                </a>
+            </div>
+
+            <div class="mb-4">
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">বিক্রয় ও গ্রাহক</p>
+                <a href="customers.html" class="nav-item">
+                    <i class="fas fa-users nav-item-icon"></i>
+                    <span>কাস্টমার</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <i class="fas fa-receipt nav-item-icon"></i>
+                    <span>অর্ডার</span>
+                </a>
+                <a href="returns.html" class="nav-item">
+                    <i class="fas fa-rotate-left nav-item-icon"></i>
+                    <span>রিটার্ন</span>
+                </a>
+            </div>
+
+            <div class="mb-4">
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">অ্যাকাউন্টিং</p>
+                <a href="expenses.html" class="nav-item">
+                    <i class="fas fa-wallet nav-item-icon"></i>
+                    <span>খরচ</span>
+                </a>
+                <a href="discounts.html" class="nav-item">
+                    <i class="fas fa-percent nav-item-icon"></i>
+                    <span>ডিসকাউন্ট</span>
+                </a>
+                <a href="tax.html" class="nav-item">
+                    <i class="fas fa-file-invoice-dollar nav-item-icon"></i>
+                    <span>ট্যাক্স</span>
+                </a>
+            </div>
+
+            <div class="mb-4">
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">রিপোর্ট</p>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-line nav-item-icon"></i>
+                    <span>রিপোর্ট</span>
+                </a>
+                <a href="audit.html" class="nav-item">
+                    <i class="fas fa-shield-halved nav-item-icon"></i>
+                    <span>অডিট লগ</span>
+                </a>
+            </div>
+
+            <div class="mb-4">
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">সেটিংস</p>
+                <a href="kds.html" class="nav-item">
+                    <i class="fas fa-fire-burner nav-item-icon"></i>
+                    <span>কিচেন ডিসপ্লে</span>
+                </a>
+                <a href="branches.html" class="nav-item">
+                    <i class="fas fa-building nav-item-icon"></i>
+                    <span>ব্রাঞ্চ</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <i class="fas fa-user-shield nav-item-icon"></i>
+                    <span>ইউজার ও রোল</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-gear nav-item-icon"></i>
+                    <span>সেটিংস</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Version -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-100 bg-white">
+            <div class="flex items-center justify-between text-xs text-gray-400">
+                <span>v1.0.0</span>
+                <span>© ২০২৫ PosDessing</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="lg:ml-[260px] min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-lg border-b border-gray-100">
+            <div class="h-16 px-4 lg:px-6 flex items-center justify-between gap-4">
+                <!-- Mobile Logo & Toggle -->
+                <div class="flex items-center gap-3">
+                    <button id="sidebarToggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div class="lg:hidden flex items-center gap-2">
+                        <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-cash-register text-white text-sm"></i>
+                        </div>
+                        <span class="font-bold text-gray-800">PosDessing</span>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="hidden md:flex flex-1 max-w-xl">
+                    <div class="search-box w-full">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="globalSearch" placeholder="পণ্য, অর্ডার বা কাস্টমার খুঁজুন... (Ctrl+F)"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition-all">
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2">
+                    <!-- Quick Actions -->
+                    <div class="hidden sm:flex items-center gap-1">
+                        <button onclick="POSApp.modal.open('holdOrdersModal')" class="btn-secondary text-sm py-2 px-3">
+                            <i class="fas fa-pause"></i>
+                            <span class="hidden lg:inline">হোল্ড</span>
+                            <span class="hidden lg:inline text-xs opacity-60">F5</span>
+                        </button>
+                        <button onclick="POSApp.modal.open('calculatorModal')" class="btn-icon" title="ক্যালকুলেটর">
+                            <i class="fas fa-calculator text-gray-500"></i>
+                        </button>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button id="notificationBtn" class="btn-icon relative">
+                            <i class="fas fa-bell text-gray-500"></i>
+                            <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                        </button>
+                        <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                            <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                                <h3 class="font-semibold text-gray-800">নোটিফিকেশন</h3>
+                                <button class="text-xs text-violet-600 hover:text-violet-700">সব দেখুন</button>
+                            </div>
+                            <div id="notificationList" class="max-h-80 overflow-y-auto">
+                                <div class="p-4 text-center text-gray-500 text-sm">
+                                    <i class="fas fa-bell-slash text-2xl mb-2"></i>
+                                    <p>কোনো নোটিফিকেশন নেই</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language -->
+                    <button class="btn-icon hidden sm:flex items-center gap-1 text-sm text-gray-600">
+                        <i class="fas fa-globe"></i>
+                        <span class="hidden lg:inline">বাংলা</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center gap-2 p-1.5 rounded-xl hover:bg-gray-100 transition-colors">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-lg">
+                                র
+                            </div>
+                            <i class="fas fa-chevron-down text-xs text-gray-400 hidden sm:block"></i>
+                        </button>
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50">
+                            <div class="px-4 py-2 border-b border-gray-100">
+                                <p class="font-semibold text-gray-800">রাকিব হাসান</p>
+                                <p class="text-xs text-gray-500">rakib@posdessing.com</p>
+                            </div>
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="fas fa-user"></i> প্রোফাইল
+                            </a>
+                            <a href="settings.html" class="dropdown-item">
+                                <i class="fas fa-gear"></i> সেটিংস
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="login.html" class="dropdown-item text-red-500 hover:bg-red-50">
+                                <i class="fas fa-right-from-bracket"></i> লগআউট
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main id="mainContent" class="flex-1 p-4 lg:p-6 page-enter">
+            <!-- Content will be loaded here -->
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="bottom-nav lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-40 safe-area">
+            <div class="flex items-center justify-around py-2">
+                <a href="dashboard.html" class="nav-tab flex flex-col items-center gap-1 p-2 rounded-lg active" data-tab="home">
+                    <i class="fas fa-chart-pie text-lg"></i>
+                    <span class="text-[10px]">হোম</span>
+                </a>
+                <a href="pos.html" class="nav-tab flex flex-col items-center gap-1 p-2 rounded-lg text-gray-500" data-tab="pos">
+                    <div class="w-12 h-12 -mt-5 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-violet-500/30">
+                        <i class="fas fa-calculator text-white text-xl"></i>
+                    </div>
+                    <span class="text-[10px] text-violet-600 font-medium">পিওএস</span>
+                </a>
+                <a href="inventory.html" class="nav-tab flex flex-col items-center gap-1 p-2 rounded-lg text-gray-500" data-tab="inventory">
+                    <i class="fas fa-boxes-stacked text-lg"></i>
+                    <span class="text-[10px]">স্টক</span>
+                </a>
+                <a href="reports.html" class="nav-tab flex flex-col items-center gap-1 p-2 rounded-lg text-gray-500" data-tab="reports">
+                    <i class="fas fa-chart-line text-lg"></i>
+                    <span class="text-[10px]">রিপোর্ট</span>
+                </a>
+                <button class="nav-tab flex flex-col items-center gap-1 p-2 rounded-lg text-gray-500" data-tab="menu" onclick="$('#sidebar').toggleClass('open'); $('#sidebarOverlay').toggleClass('hidden');">
+                    <i class="fas fa-ellipsis text-lg"></i>
+                    <span class="text-[10px]">আরও</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirmModal" class="modal-overlay hidden">
+        <div class="modal max-w-sm">
+            <div class="modal-header">
+                <h3 class="text-lg font-semibold text-gray-800">নিশ্চিত করুন</h3>
+                <button onclick="POSApp.modal.close('confirmModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body text-center py-6">
+                <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-triangle-exclamation text-3xl text-amber-500"></i>
+                </div>
+                <p id="confirmMessage" class="text-gray-600">আপনি কি এটি মুছতে চান?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmNo" class="btn-secondary">না</button>
+                <button id="confirmYes" class="btn-danger">হ্যাঁ, মুছুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Modal -->
+    <div id="calculatorModal" class="modal-overlay hidden">
+        <div class="modal max-w-sm">
+            <div class="modal-header">
+                <h3 class="text-lg font-semibold text-gray-800">ক্যালকুলেটর</h3>
+                <button onclick="POSApp.modal.close('calculatorModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="calcDisplay" class="w-full text-right text-2xl font-bold bg-gray-50 rounded-lg p-4 mb-4 border-0" readonly value="0">
+                <div class="grid grid-cols-4 gap-2">
+                    <button class="calc-btn" data-val="C">C</button>
+                    <button class="calc-btn" data-val="/">/</button>
+                    <button class="calc-btn" data-val="*">×</button>
+                    <button class="calc-btn bg-amber-100 text-amber-700" data-val="-">−</button>
+                    <button class="calc-btn" data-val="7">7</button>
+                    <button class="calc-btn" data-val="8">8</button>
+                    <button class="calc-btn" data-val="9">9</button>
+                    <button class="calc-btn bg-violet-100 text-violet-700" data-val="+">+</button>
+                    <button class="calc-btn" data-val="4">4</button>
+                    <button class="calc-btn" data-val="5">5</button>
+                    <button class="calc-btn" data-val="6">6</button>
+                    <button class="calc-btn bg-gray-100" data-val="=" style="grid-row: span 2">=</button>
+                    <button class="calc-btn" data-val="1">1</button>
+                    <button class="calc-btn" data-val="2">2</button>
+                    <button class="calc-btn" data-val="3">3</button>
+                    <button class="calc-btn" data-val="0" style="grid-column: span 2">0</button>
+                    <button class="calc-btn" data-val=".">.</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hold Orders Modal -->
+    <div id="holdOrdersModal" class="modal-overlay hidden">
+        <div class="modal max-w-lg">
+            <div class="modal-header">
+                <h3 class="text-lg font-semibold text-gray-800">হোল্ড অর্ডারসমূহ</h3>
+                <button onclick="POSApp.modal.close('holdOrdersModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body max-h-96 overflow-y-auto">
+                <div class="space-y-3" id="holdOrdersList">
+                    <!-- Hold orders will be listed here -->
+                    <div class="p-4 bg-gray-50 rounded-xl text-center">
+                        <i class="fas fa-pause-circle text-3xl text-gray-300 mb-2"></i>
+                        <p class="text-gray-500 text-sm">কোনো হোল্ড অর্ডার নেই</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="POSApp.modal.close('holdOrdersModal')" class="btn-secondary">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .calc-btn {
+            @apply py-3 rounded-lg font-medium text-lg bg-gray-100 hover:bg-gray-200 transition-colors;
+        }
+    </style>
+
+    <script src="assets/js/pos.js"></script>
+    <script>
+        // Calculator functionality
+        let calcValue = '';
+        $(document).on('click', '.calc-btn', function() {
+            const val = $(this).data('val');
+            if (val === 'C') {
+                calcValue = '';
+            } else if (val === '=') {
+                try { calcValue = eval(calcValue).toString(); } catch { calcValue = 'Error'; }
+            } else {
+                calcValue += val;
+            }
+            $('#calcDisplay').val(calcValue || '0');
+        });
+
+        // User dropdown
+        $('#userMenuBtn').on('click', function(e) {
+            e.stopPropagation();
+            $('#userDropdown').toggleClass('hidden');
+        });
+        $(document).on('click', function() {
+            $('#userDropdown').addClass('hidden');
+        });
+    </script>
+</body>
+</html>

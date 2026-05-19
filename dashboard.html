@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PosDessing - Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#faf5ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd', 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6', 900: '#4c1d95' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 2px; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(139, 92, 246, 0.1); }
+        .gradient-text { background: linear-gradient(135deg, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.8); }
+        .animate-bounce-slow { animation: bounce 3s infinite; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-violet-50 min-h-screen">
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-white border-r border-violet-100 z-50 transition-all duration-300 -translate-x-full lg:translate-x-0 shadow-xl shadow-violet-500/5">
+        <!-- Logo -->
+        <div class="h-20 flex items-center gap-3 px-6 border-b border-violet-100 bg-gradient-to-r from-violet-600 to-purple-600">
+            <div class="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center shadow-lg">
+                <i class="fas fa-cash-register text-white text-xl"></i>
+            </div>
+            <div class="text-white">
+                <h1 class="font-bold text-xl tracking-tight">PosDessing</h1>
+                <p class="text-xs text-white/70">Sales Management</p>
+            </div>
+        </div>
+
+        <!-- User Profile -->
+        <div class="p-5 border-b border-violet-100 bg-gradient-to-b from-violet-50/50">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-violet-500/30">
+                        R
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white animate-pulse"></div>
+                </div>
+                <div class="flex-1">
+                    <p class="font-bold text-gray-800">Rakib Hasan</p>
+                    <p class="text-xs text-violet-600 font-medium flex items-center gap-1">
+                        <i class="fas fa-crown"></i> Admin
+                    </p>
+                </div>
+                <button class="p-2 rounded-xl hover:bg-violet-100 text-gray-400 hover:text-violet-600 transition-all">
+                    <i class="fas fa-ellipsis-vertical"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-scroll p-4 space-y-1 overflow-y-auto h-[calc(100vh-200px)]">
+            <!-- Main Menu -->
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <i class="fas fa-th-large"></i> Main Menu
+                </p>
+                <a href="dashboard.html" class="nav-item active bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-lg shadow-violet-500/20">
+                    <i class="fas fa-chart-pie w-5"></i>
+                    <span>Dashboard</span>
+                    <span class="ml-auto w-2 h-2 bg-white/30 rounded-full"></span>
+                </a>
+                <a href="pos.html" class="nav-item">
+                    <i class="fas fa-calculator w-5"></i>
+                    <span>POS Terminal</span>
+                    <span class="ml-auto text-[10px] bg-violet-100 text-violet-600 px-2 py-0.5 rounded-full font-semibold">F1</span>
+                </a>
+            </div>
+
+            <!-- Products & Stock -->
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <i class="fas fa-boxes-stacked"></i> Products & Stock
+                </p>
+                <a href="inventory.html" class="nav-item">
+                    <i class="fas fa-warehouse w-5"></i>
+                    <span>Inventory</span>
+                    <span class="ml-auto text-[10px] bg-amber-100 text-amber-600 px-2 py-0.5 rounded-full font-medium">8</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fas fa-tags w-5"></i>
+                    <span>Products</span>
+                </a>
+                <a href="suppliers.html" class="nav-item">
+                    <i class="fas fa-truck-fast w-5"></i>
+                    <span>Suppliers</span>
+                </a>
+                <a href="purchase.html" class="nav-item">
+                    <i class="fas fa-cart-plus w-5"></i>
+                    <span>Purchase</span>
+                </a>
+            </div>
+
+            <!-- Sales & Customers -->
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <i class="fas fa-users"></i> Sales & Customers
+                </p>
+                <a href="customers.html" class="nav-item">
+                    <i class="fas fa-users-rectangle w-5"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <i class="fas fa-file-invoice w-5"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="returns.html" class="nav-item">
+                    <i class="fas fa-rotate-left w-5"></i>
+                    <span>Returns</span>
+                </a>
+            </div>
+
+            <!-- Accounting -->
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <i class="fas fa-wallet"></i> Accounting
+                </p>
+                <a href="expenses.html" class="nav-item">
+                    <i class="fas fa-money-bill-transfer w-5"></i>
+                    <span>Expenses</span>
+                </a>
+                <a href="discounts.html" class="nav-item">
+                    <i class="fas fa-tags w-5"></i>
+                    <span>Discounts</span>
+                </a>
+                <a href="tax.html" class="nav-item">
+                    <i class="fas fa-file-invoice-dollar w-5"></i>
+                    <span>Tax (Mushak 6.3)</span>
+                </a>
+            </div>
+
+            <!-- Reports -->
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <i class="fas fa-chart-line"></i> Reports
+                </p>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-simple w-5"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="audit.html" class="nav-item">
+                    <i class="fas fa-shield-halved w-5"></i>
+                    <span>Audit Logs</span>
+                </a>
+            </div>
+
+            <!-- Settings -->
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                    <i class="fas fa-gear"></i> Settings
+                </p>
+                <a href="kds.html" class="nav-item">
+                    <i class="fas fa-fire-burner w-5"></i>
+                    <span>Kitchen Display</span>
+                </a>
+                <a href="branches.html" class="nav-item">
+                    <i class="fas fa-building w-5"></i>
+                    <span>Branches</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <i class="fas fa-user-shield w-5"></i>
+                    <span>Users & Roles</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-sliders w-5"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Footer -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-violet-100 bg-white">
+            <div class="flex items-center justify-between text-[11px] text-gray-400">
+                <span class="flex items-center gap-1"><i class="fas fa-code"></i> v1.0.0</span>
+                <span>2025 PosDessing</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64 min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="sticky top-0 z-30 glass border-b border-violet-100">
+            <div class="h-20 px-4 lg:px-8 flex items-center justify-between gap-4">
+                <!-- Left -->
+                <div class="flex items-center gap-4">
+                    <button id="sidebarToggle" class="lg:hidden p-3 rounded-xl hover:bg-violet-100 text-gray-600 transition-all">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                    <div class="hidden lg:flex items-center gap-3 text-sm">
+                        <span class="text-gray-400">Home</span>
+                        <i class="fas fa-chevron-right text-xs text-gray-300"></i>
+                        <span class="font-medium text-gray-800">Dashboard</span>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="hidden md:flex flex-1 max-w-2xl">
+                    <div class="relative w-full">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Search products, orders, customers... (Ctrl + F)" 
+                            class="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-violet-100 bg-violet-50/50 focus:bg-white focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 outline-none transition-all text-sm">
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2">
+                    <!-- Quick Actions -->
+                    <div class="hidden sm:flex items-center gap-1">
+                        <button onclick="openModal('holdModal')" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-700 font-medium text-sm flex items-center gap-2 transition-all">
+                            <i class="fas fa-pause"></i>
+                            <span class="hidden lg:inline">Hold</span>
+                            <span class="hidden lg:inline text-[10px] opacity-60">F5</span>
+                        </button>
+                        <button onclick="openModal('calcModal')" class="p-3 rounded-xl hover:bg-violet-100 text-gray-500 transition-all" title="Calculator">
+                            <i class="fas fa-calculator"></i>
+                        </button>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button id="notifBtn" class="relative p-3 rounded-xl hover:bg-violet-100 text-gray-500 transition-all">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
+                        </button>
+                        <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-violet-100 overflow-hidden">
+                            <div class="px-5 py-4 bg-gradient-to-r from-violet-600 to-purple-600 text-white flex items-center justify-between">
+                                <h3 class="font-bold">Notifications</h3>
+                                <button class="text-xs bg-white/20 px-3 py-1 rounded-full">Mark all read</button>
+                            </div>
+                            <div class="max-h-80 overflow-y-auto">
+                                <div class="p-4 border-b border-violet-50 bg-red-50/50 hover:bg-red-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-red-600">
+                                            <i class="fas fa-triangle-exclamation"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="font-semibold text-gray-800 text-sm">Low Stock Alert</p>
+                                            <p class="text-xs text-gray-500 mt-1">5 products below minimum stock</p>
+                                            <p class="text-[10px] text-gray-400 mt-2">2 hours ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 border-b border-violet-50 hover:bg-violet-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="font-semibold text-gray-800 text-sm">New Order</p>
+                                            <p class="text-xs text-gray-500 mt-1">#ORD-001234 - Mohammad Ali</p>
+                                            <p class="text-[10px] text-gray-400 mt-2">5 minutes ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 hover:bg-violet-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="font-semibold text-gray-800 text-sm">Supplier Delivery</p>
+                                            <p class="text-xs text-gray-500 mt-1">ABC Traders - 50 pieces incoming</p>
+                                            <p class="text-[10px] text-gray-400 mt-2">1 hour ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language -->
+                    <button class="hidden sm:flex p-3 rounded-xl hover:bg-violet-100 text-gray-500 items-center gap-2 text-sm transition-all">
+                        <i class="fas fa-globe"></i>
+                        <span class="hidden lg:inline">EN</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center gap-2 p-1.5 rounded-2xl hover:bg-violet-100 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg shadow-violet-500/20">
+                                R
+                            </div>
+                        </button>
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-violet-100 py-2 z-50">
+                            <div class="px-5 py-3 border-b border-violet-100">
+                                <p class="font-bold text-gray-800">Rakib Hasan</p>
+                                <p class="text-xs text-gray-500">rakib@posdessing.com</p>
+                            </div>
+                            <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-gear"></i> Settings</a>
+                            <div class="border-t border-violet-100 my-1"></div>
+                            <a href="#" class="dropdown-item text-red-500 hover:bg-red-50"><i class="fas fa-right-from-bracket"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="flex-1 p-4 lg:p-8">
+            <!-- Page Header -->
+            <div class="mb-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+                        Dashboard
+                        <span class="px-3 py-1 bg-violet-100 text-violet-700 text-sm rounded-full font-medium">Welcome!</span>
+                    </h1>
+                    <p class="text-gray-500 mt-2 flex items-center gap-2">
+                        <i class="fas fa-calendar"></i> 
+                        <span id="currentDate">May 13, 2025</span>
+                        <span class="mx-2">|</span>
+                        <i class="fas fa-clock"></i>
+                        <span id="currentTime">12:45:30 PM</span>
+                    </p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <select class="px-4 py-2.5 rounded-xl border border-violet-100 bg-white text-sm font-medium text-gray-700 focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 outline-none">
+                        <option>Today</option>
+                        <option>Last 7 Days</option>
+                        <option>This Month</option>
+                        <option>This Year</option>
+                    </select>
+                    <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-medium shadow-lg shadow-violet-500/30 hover:shadow-xl hover:shadow-violet-500/40 transition-all flex items-center gap-2">
+                        <i class="fas fa-download"></i>
+                        Download Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <!-- Sales Card -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-violet-100 shadow-lg shadow-violet-500/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-violet-500/10 to-purple-500/10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-violet-500/30">
+                                <i class="fas fa-sack-dollar text-xl"></i>
+                            </div>
+                            <div class="flex items-center gap-1 text-emerald-500 text-sm font-semibold">
+                                <i class="fas fa-arrow-up"></i> 12.5%
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">৳45,670</h3>
+                        <p class="text-gray-500 text-sm mt-1">Today's Sales</p>
+                        <div class="mt-4 h-2 bg-violet-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-violet-500 to-purple-600 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Card -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-violet-100 shadow-lg shadow-violet-500/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30">
+                                <i class="fas fa-receipt text-xl"></i>
+                            </div>
+                            <div class="flex items-center gap-1 text-emerald-500 text-sm font-semibold">
+                                <i class="fas fa-arrow-up"></i> 8%
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">128</h3>
+                        <p class="text-gray-500 text-sm mt-1">Total Orders</p>
+                        <div class="mt-4 flex items-center gap-3">
+                            <span class="px-2 py-1 bg-emerald-100 text-emerald-700 text-xs rounded-full font-medium">95 Done</span>
+                            <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs rounded-full font-medium">33 Pending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customers Card -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-violet-100 shadow-lg shadow-violet-500/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-amber-500/10 to-orange-500/10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-amber-500/30">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <div class="flex items-center gap-1 text-emerald-500 text-sm font-semibold">
+                                <i class="fas fa-arrow-up"></i> 15%
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">45</h3>
+                        <p class="text-gray-500 text-sm mt-1">New Customers</p>
+                        <div class="mt-4 flex items-center gap-2">
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-violet-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">R</div>
+                                <div class="w-8 h-8 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">S</div>
+                                <div class="w-8 h-8 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">N</div>
+                            </div>
+                            <span class="text-xs text-gray-400">+42 more</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Card -->
+                <div class="card-hover bg-white rounded-2xl p-6 border border-violet-100 shadow-lg shadow-violet-500/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-red-500/10 to-pink-500/10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center text-white shadow-lg shadow-red-500/30">
+                                <i class="fas fa-boxes-stacked text-xl"></i>
+                            </div>
+                            <div class="flex items-center gap-1 text-red-500 text-sm font-semibold">
+                                <i class="fas fa-arrow-down"></i> 2 less
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">8</h3>
+                        <p class="text-gray-500 text-sm mt-1">Low Stock Items</p>
+                        <div class="mt-4">
+                            <button class="text-sm text-violet-600 font-medium hover:text-violet-700 flex items-center gap-1">
+                                <i class="fas fa-eye"></i> View All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts & Tables Row -->
+            <div class="grid lg:grid-cols-3 gap-6 mb-8">
+                <!-- Sales Chart -->
+                <div class="bg-white rounded-2xl border border-violet-100 shadow-lg lg:col-span-2 overflow-hidden">
+                    <div class="px-6 py-5 border-b border-violet-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Sales Trend</h3>
+                            <p class="text-sm text-gray-500">Last 7 days performance</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="filter-btn active px-4 py-2 rounded-xl bg-violet-600 text-white text-sm font-medium">Week</button>
+                            <button class="filter-btn px-4 py-2 rounded-xl bg-gray-100 text-gray-600 text-sm font-medium hover:bg-violet-100">Month</button>
+                            <button class="filter-btn px-4 py-2 rounded-xl bg-gray-100 text-gray-600 text-sm font-medium hover:bg-violet-100">Year</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="h-64 flex items-end justify-around gap-3">
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 bg-gradient-to-t from-violet-600 to-violet-400 rounded-t-xl transition-all hover:from-violet-700 hover:to-violet-500" style="height: 60%;"></div>
+                                <span class="text-xs text-gray-500 font-medium">Mon</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 bg-gradient-to-t from-violet-600 to-violet-400 rounded-t-xl transition-all hover:from-violet-700 hover:to-violet-500" style="height: 75%;"></div>
+                                <span class="text-xs text-gray-500 font-medium">Tue</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 bg-gradient-to-t from-violet-600 to-violet-400 rounded-t-xl transition-all hover:from-violet-700 hover:to-violet-500" style="height: 45%;"></div>
+                                <span class="text-xs text-gray-500 font-medium">Wed</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 bg-gradient-to-t from-violet-600 to-violet-400 rounded-t-xl transition-all hover:from-violet-700 hover:to-violet-500" style="height: 85%;"></div>
+                                <span class="text-xs text-gray-500 font-medium">Thu</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 bg-gradient-to-t from-violet-600 to-violet-400 rounded-t-xl transition-all hover:from-violet-700 hover:to-violet-500" style="height: 70%;"></div>
+                                <span class="text-xs text-gray-500 font-medium">Fri</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 bg-gradient-to-t from-violet-600 to-violet-400 rounded-t-xl transition-all hover:from-violet-700 hover:to-violet-500" style="height: 90%;"></div>
+                                <span class="text-xs text-gray-500 font-medium">Sat</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="w-12 bg-gradient-to-t from-violet-600 to-violet-400 rounded-t-xl transition-all hover:from-violet-700 hover:to-violet-500" style="height: 95%;"></div>
+                                <span class="text-xs text-gray-500 font-medium">Sun</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center gap-8 mt-6 pt-4 border-t border-violet-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded bg-violet-500"></div>
+                                <span class="text-sm text-gray-500">Sales</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded bg-emerald-500"></div>
+                                <span class="text-sm text-gray-500">Profit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Products -->
+                <div class="bg-white rounded-2xl border border-violet-100 shadow-lg overflow-hidden">
+                    <div class="px-6 py-5 border-b border-violet-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Top Products</h3>
+                            <p class="text-sm text-gray-500">Best selling items</p>
+                        </div>
+                        <button class="text-sm text-violet-600 font-medium hover:text-violet-700">View All</button>
+                    </div>
+                    <div class="divide-y divide-violet-50">
+                        <div class="px-6 py-4 flex items-center gap-4 hover:bg-violet-50/50 cursor-pointer transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold shadow">1</div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800 truncate">Garments T-Shirt</p>
+                                <p class="text-xs text-gray-500">42 pieces sold</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">৳12,600</p>
+                                <p class="text-xs text-emerald-600">+15%</p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 flex items-center gap-4 hover:bg-violet-50/50 cursor-pointer transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white font-bold shadow">2</div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800 truncate">Shoes Sandal</p>
+                                <p class="text-xs text-gray-500">28 pieces sold</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">৳8,400</p>
+                                <p class="text-xs text-emerald-600">+8%</p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 flex items-center gap-4 hover:bg-violet-50/50 cursor-pointer transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-bold shadow">3</div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800 truncate">Pant Trouser</p>
+                                <p class="text-xs text-gray-500">21 pieces sold</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">৳7,350</p>
+                                <p class="text-xs text-emerald-600">+5%</p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 flex items-center gap-4 hover:bg-violet-50/50 cursor-pointer transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold shadow">4</div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800 truncate">Half Shirt</p>
+                                <p class="text-xs text-gray-500">18 pieces sold</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">৳5,400</p>
+                                <p class="text-xs text-emerald-600">+2%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders & Alerts -->
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Recent Orders -->
+                <div class="bg-white rounded-2xl border border-violet-100 shadow-lg overflow-hidden">
+                    <div class="px-6 py-5 border-b border-violet-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Recent Orders</h3>
+                            <p class="text-sm text-gray-500">Latest transactions</p>
+                        </div>
+                        <a href="orders.html" class="text-sm text-violet-600 font-medium hover:text-violet-700 flex items-center gap-1">
+                            View All <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="hover:bg-violet-50/50 cursor-pointer transition-all">
+                                    <td class="font-semibold text-gray-800">#ORD-001234</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-violet-100 flex items-center justify-center text-violet-600 font-bold text-xs">মো</div>
+                                            <span class="text-gray-700">Mohammad Ali</span>
+                                        </div>
+                                    </td>
+                                    <td class="font-bold text-gray-800">৳2,500</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                </tr>
+                                <tr class="hover:bg-violet-50/50 cursor-pointer transition-all">
+                                    <td class="font-semibold text-gray-800">#ORD-001233</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">রা</div>
+                                            <span class="text-gray-700">Russell Ahmed</span>
+                                        </div>
+                                    </td>
+                                    <td class="font-bold text-gray-800">৳1,875</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                </tr>
+                                <tr class="hover:bg-violet-50/50 cursor-pointer transition-all">
+                                    <td class="font-semibold text-gray-800">#ORD-001232</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-xs">সা</div>
+                                            <span class="text-gray-700">Sabbir Hossain</span>
+                                        </div>
+                                    </td>
+                                    <td class="font-bold text-gray-800">৳3,200</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                </tr>
+                                <tr class="hover:bg-violet-50/50 cursor-pointer transition-all">
+                                    <td class="font-semibold text-gray-800">#ORD-001231</td>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600 font-bold text-xs">না</div>
+                                            <span class="text-gray-700">Nasrin Akter</span>
+                                        </div>
+                                    </td>
+                                    <td class="font-bold text-gray-800">৳950</td>
+                                    <td><span class="badge badge-info">Processing</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Alerts & Notifications -->
+                <div class="bg-white rounded-2xl border border-violet-100 shadow-lg overflow-hidden">
+                    <div class="px-6 py-5 border-b border-violet-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Alerts & Notifications</h3>
+                            <p class="text-sm text-gray-500">System updates</p>
+                        </div>
+                        <button class="text-sm text-violet-600 font-medium hover:text-violet-700">View All</button>
+                    </div>
+                    <div class="divide-y divide-violet-50">
+                        <div class="px-6 py-4 flex items-start gap-4 bg-red-50/50">
+                            <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center text-red-600 flex-shrink-0">
+                                <i class="fas fa-triangle-exclamation text-lg"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800">Low Stock Alert</p>
+                                <p class="text-sm text-gray-500 mt-1">5 products stock below 10 pieces</p>
+                                <p class="text-xs text-gray-400 mt-2 flex items-center gap-1">
+                                    <i class="fas fa-clock"></i> 2 hours ago
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 flex items-start gap-4 hover:bg-violet-50/50 cursor-pointer transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600 flex-shrink-0">
+                                <i class="fas fa-circle-check text-lg"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800">New Order</p>
+                                <p class="text-sm text-gray-500 mt-1">#ORD-001234 - Mohammad Ali</p>
+                                <p class="text-xs text-gray-400 mt-2 flex items-center gap-1">
+                                    <i class="fas fa-clock"></i> 5 minutes ago
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 flex items-start gap-4 hover:bg-violet-50/50 cursor-pointer transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                <i class="fas fa-truck text-lg"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800">Supplier Delivery</p>
+                                <p class="text-sm text-gray-500 mt-1">ABC Traders - 50 pieces incoming</p>
+                                <p class="text-xs text-gray-400 mt-2 flex items-center gap-1">
+                                    <i class="fas fa-clock"></i> 1 hour ago
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 flex items-start gap-4 hover:bg-violet-50/50 cursor-pointer transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600 flex-shrink-0">
+                                <i class="fas fa-percent text-lg"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-gray-800">Discount Ending</p>
+                                <p class="text-sm text-gray-500 mt-1">20% off offer ends tomorrow</p>
+                                <p class="text-xs text-gray-400 mt-2 flex items-center gap-1">
+                                    <i class="fas fa-clock"></i> 3 hours ago
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-violet-100 z-40 pb-safe">
+            <div class="flex items-center justify-around py-3">
+                <a href="dashboard.html" class="nav-tab flex flex-col items-center gap-1 p-2 text-violet-600">
+                    <div class="w-12 h-12 -mt-6 bg-gradient-to-br from-violet-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-violet-500/30">
+                        <i class="fas fa-chart-pie text-white text-lg"></i>
+                    </div>
+                    <span class="text-[10px] font-semibold">Home</span>
+                </a>
+                <a href="pos.html" class="nav-tab flex flex-col items-center gap-1 p-2 text-gray-400">
+                    <i class="fas fa-calculator text-xl"></i>
+                    <span class="text-[10px]">POS</span>
+                </a>
+                <a href="inventory.html" class="nav-tab flex flex-col items-center gap-1 p-2 text-gray-400">
+                    <i class="fas fa-boxes-stacked text-xl"></i>
+                    <span class="text-[10px]">Stock</span>
+                </a>
+                <a href="reports.html" class="nav-tab flex flex-col items-center gap-1 p-2 text-gray-400">
+                    <i class="fas fa-chart-line text-xl"></i>
+                    <span class="text-[10px]">Reports</span>
+                </a>
+                <button class="nav-tab flex flex-col items-center gap-1 p-2 text-gray-400" onclick="$('#sidebar').toggleClass('-translate-x-full'); $('#sidebarOverlay').toggleClass('hidden');">
+                    <i class="fas fa-ellipsis text-xl"></i>
+                    <span class="text-[10px]">More</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Calculator Modal -->
+    <div id="calcModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-violet-100 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-gray-800">Calculator</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-6">
+                <input type="text" id="calcDisplay" class="w-full text-right text-3xl font-bold bg-violet-50 rounded-2xl p-4 mb-4 border-0" readonly value="0">
+                <div class="grid grid-cols-4 gap-3">
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="C">C</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="/">/</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="*">×</button>
+                    <button class="calc-btn bg-amber-100 text-amber-700 hover:bg-amber-200 py-4 rounded-2xl font-bold text-lg" data-val="-">−</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="7">7</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="8">8</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="9">9</button>
+                    <button class="calc-btn bg-violet-100 text-violet-700 hover:bg-violet-200 py-4 rounded-2xl font-bold text-lg row-span-2" data-val="+">+</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="4">4</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="5">5</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="6">6</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="1">1</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="2">2</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="3">3</button>
+                    <button class="calc-btn bg-violet-600 text-white hover:bg-violet-700 py-4 rounded-2xl font-bold text-lg col-span-2" data-val="=">=</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val="0">0</button>
+                    <button class="calc-btn bg-gray-100 hover:bg-gray-200 py-4 rounded-2xl font-bold text-lg" data-val=".">.</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hold Orders Modal -->
+    <div id="holdModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg">
+            <div class="px-6 py-4 border-b border-violet-100 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-gray-800">Hold Orders</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-6 max-h-96 overflow-y-auto">
+                <div class="text-center py-12 text-gray-400">
+                    <i class="fas fa-pause-circle text-5xl mb-4"></i>
+                    <p class="text-lg font-medium">No Hold Orders</p>
+                    <p class="text-sm mt-2">Hold orders will appear here</p>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-violet-100">
+                <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 transition-all">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: #64748b; font-weight: 500; transition: all 0.2s; }
+        .nav-item:hover { background: #ede9fe; color: #7c3aed; }
+        .nav-item.active { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #64748b; transition: all 0.2s; }
+        .dropdown-item:hover { background: #ede9fe; color: #7c3aed; }
+        .calc-btn { transition: all 0.2s; }
+        @media (max-width: 1023px) {
+            .sidebar { position: fixed; }
+            .sidebar.open { transform: translateX(0) !important; }
+        }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .animate-slide-up { animation: slideUp 0.3s ease-out; }
+        @supports (padding-bottom: env(safe-area-inset-bottom)) { .pb-safe { padding-bottom: env(safe-area-inset-bottom); } }
+    </style>
+
+    <script>
+        // Update time and date
+        function updateDateTime() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // Sidebar toggle
+        $('#sidebarToggle, #sidebarClose').on('click', function() {
+            $('#sidebar').toggleClass('-translate-x-full');
+            $('#sidebarOverlay').toggleClass('hidden');
+        });
+        $('#sidebarOverlay').on('click', function() {
+            $('#sidebar').addClass('-translate-x-full');
+            $(this).addClass('hidden');
+        });
+
+        // User dropdown
+        $('#userMenuBtn').on('click', function(e) {
+            e.stopPropagation();
+            $('#userDropdown').toggleClass('hidden');
+        });
+        $(document).on('click', function() { $('#userDropdown').addClass('hidden'); });
+
+        // Notification dropdown
+        $('#notifBtn').on('click', function(e) {
+            e.stopPropagation();
+            $('#notifDropdown').toggleClass('hidden');
+        });
+        $(document).on('click', function() { $('#notifDropdown').addClass('hidden'); });
+
+        // Modal functions
+        function openModal(id) {
+            $('#' + id).removeClass('hidden').addClass('flex');
+            $('body').addClass('overflow-hidden');
+        }
+        function closeModal() {
+            $('.fixed').addClass('hidden').removeClass('flex');
+            $('body').removeClass('overflow-hidden');
+        }
+
+        // Calculator
+        let calcValue = '';
+        $(document).on('click', '.calc-btn', function() {
+            const val = $(this).data('val');
+            if (val === 'C') { calcValue = ''; }
+            else if (val === '=') { try { calcValue = eval(calcValue).toString(); } catch { calcValue = 'Error'; } }
+            else { calcValue += val; }
+            $('#calcDisplay').val(calcValue || '0');
+        });
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const colors = { info: 'violet', success: 'emerald', warning: 'amber', error: 'red' };
+            const icons = { info: 'fa-info-circle', success: 'fa-check-circle', warning: 'fa-exclamation-triangle', error: 'fa-times-circle' };
+            const color = colors[type] || 'violet';
+            const $toast = $(`
+                <div class="fixed bottom-24 right-5 bg-white rounded-2xl shadow-2xl border border-violet-100 p-4 flex items-center gap-3 z-[100] animate-slide-up">
+                    <div class="w-10 h-10 rounded-xl bg-${color}-100 flex items-center justify-center text-${color}-600">
+                        <i class="fas ${icons[type]}"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-800">${message}</p>
+                </div>
+            `);
+            $('body').append($toast);
+            setTimeout(() => $toast.fadeOut(300, function() { $(this).remove(); }), 3000);
+        }
+
+        // Keyboard shortcuts
+        $(document).on('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === 'f') { e.preventDefault(); $('input[type="text"]').first().focus(); }
+                if (e.key === 'n') { e.preventDefault(); showToast('Opening new...', 'info'); }
+            }
+            if (e.key === 'F1') { e.preventDefault(); window.location.href = 'pos.html'; }
+            if (e.key === 'F5') { e.preventDefault(); openModal('holdModal'); }
+            if (e.key === 'Escape') { closeModal(); }
+        });
+    </script>
+</body>
+</html>

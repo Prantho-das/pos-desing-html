@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইনভেন্টরি - PosDessing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/pos.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { violet: { 50: '#F5F3FF', 100: '#EDE9FE', 200: '#DDD6FE', 300: '#C4B5FD', 400: '#A78BFA', 500: '#8B5CF6', 600: '#7C3AED', 700: '#6D28D9', 800: '#5B21B6', 900: '#4C1D95' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+    <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-white border-r border-violet-100 z-50 transition-all duration-300 -translate-x-full lg:translate-x-0 shadow-xl shadow-violet-500/5">
+        <div class="h-20 flex items-center gap-3 px-6 border-b border-violet-100 bg-gradient-to-r from-violet-600 to-purple-600">
+            <div class="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center shadow-lg">
+                <i class="fas fa-cash-register text-white text-xl"></i>
+            </div>
+            <div class="text-white">
+                <h1 class="font-bold text-xl tracking-tight">PosDessing</h1>
+                <p class="text-xs text-white/70">Sales Management</p>
+            </div>
+        </div>
+        <div class="p-5 border-b border-violet-100 bg-gradient-to-b from-violet-50/50">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-violet-500/30">র</div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white animate-pulse"></div>
+                </div>
+                <div class="flex-1">
+                    <p class="font-bold text-gray-800">রাকিব হাসান</p>
+                    <p class="text-xs text-violet-600 font-medium flex items-center gap-1"><i class="fas fa-crown"></i> Admin</p>
+                </div>
+                <button class="p-2 rounded-xl hover:bg-violet-100 text-gray-400 hover:text-violet-600 transition-all"><i class="fas fa-ellipsis-vertical"></i></button>
+            </div>
+        </div>
+        <nav class="p-4 space-y-1 overflow-y-auto h-[calc(100vh-200px)]">
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-th-large"></i> মূল মেনু</p>
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-pie w-5"></i><span>ড্যাশবোর্ড</span></a>
+                <a href="pos.html" class="nav-item"><i class="fas fa-calculator w-5"></i><span>পিওএস টার্মিনাল</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-boxes-stacked"></i> পণ্য ও স্টক</p>
+                <a href="inventory.html" class="nav-item active"><i class="fas fa-warehouse w-5"></i><span>ইনভেন্টরি</span></a>
+                <a href="products.html" class="nav-item"><i class="fas fa-tags w-5"></i><span>প্রোডাক্ট</span></a>
+                <a href="suppliers.html" class="nav-item"><i class="fas fa-truck-fast w-5"></i><span>সাপ্লায়ার</span></a>
+                <a href="purchase.html" class="nav-item"><i class="fas fa-cart-plus w-5"></i><span>ক্রয়</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-users"></i> বিক্রয় ও গ্রাহক</p>
+                <a href="customers.html" class="nav-item"><i class="fas fa-users-rectangle w-5"></i><span>কাস্টমার</span></a>
+                <a href="orders.html" class="nav-item"><i class="fas fa-file-invoice w-5"></i><span>অর্ডার</span></a>
+                <a href="returns.html" class="nav-item"><i class="fas fa-rotate-left w-5"></i><span>রিটার্ন</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-wallet"></i> অ্যাকাউন্টিং</p>
+                <a href="expenses.html" class="nav-item"><i class="fas fa-money-bill-transfer w-5"></i><span>খরচ</span></a>
+                <a href="discounts.html" class="nav-item"><i class="fas fa-tags w-5"></i><span>ডিসকাউন্ট</span></a>
+                <a href="tax.html" class="nav-item"><i class="fas fa-file-invoice-dollar w-5"></i><span>ট্যাক্স</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-chart-line"></i> রিপোর্ট</p>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-simple w-5"></i><span>রিপোর্ট</span></a>
+                <a href="audit.html" class="nav-item"><i class="fas fa-shield-halved w-5"></i><span>অডিট লগ</span></a>
+            </div>
+            <div class="mb-6">
+                <p class="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-gear"></i> সেটিংস</p>
+                <a href="kds.html" class="nav-item"><i class="fas fa-fire-burner w-5"></i><span>কিচেন ডিসপ্লে</span></a>
+                <a href="branches.html" class="nav-item"><i class="fas fa-building w-5"></i><span>ব্রাঞ্চ</span></a>
+                <a href="users.html" class="nav-item"><i class="fas fa-user-shield w-5"></i><span>ইউজার ও রোল</span></a>
+                <a href="settings.html" class="nav-item"><i class="fas fa-sliders w-5"></i><span>সেটিংস</span></a>
+            </div>
+        </nav>
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-violet-100 bg-white">
+            <div class="flex items-center justify-between text-[11px] text-gray-400">
+                <span class="flex items-center gap-1"><i class="fas fa-code"></i> v1.0.0</span>
+                <span>2025 PosDessing</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="lg:ml-64 min-h-screen flex flex-col">
+        <header class="sticky top-0 z-30 glass border-b border-violet-100">
+            <div class="h-20 px-4 lg:px-8 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <button id="sidebarToggle" class="lg:hidden p-3 rounded-xl hover:bg-violet-100 text-gray-600 transition-all">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                    <div class="hidden lg:flex items-center gap-3 text-sm">
+                        <span class="text-gray-400">Home</span>
+                        <i class="fas fa-chevron-right text-xs text-gray-300"></i>
+                        <span class="font-medium text-gray-800">ইনভেন্টরি</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex flex-1 max-w-2xl">
+                    <div class="relative w-full">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Search..." class="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-violet-100 bg-violet-50/50 focus:bg-white focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 outline-none transition-all text-sm">
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="notifBtn" class="relative p-3 rounded-xl hover:bg-violet-100 text-gray-500 transition-all">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
+                        </button>
+                        <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-violet-100 overflow-hidden z-50">
+                            <div class="px-5 py-4 bg-gradient-to-r from-violet-600 to-purple-600 text-white flex items-center justify-between">
+                                <h3 class="font-bold">Notifications</h3>
+                                <button class="text-xs bg-white/20 px-3 py-1 rounded-full">Mark all read</button>
+                            </div>
+                            <div class="max-h-80 overflow-y-auto">
+                                <div class="p-4 border-b border-violet-50 bg-red-50/50 hover:bg-red-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-red-600"><i class="fas fa-triangle-exclamation"></i></div>
+                                        <div class="flex-1"><p class="font-semibold text-gray-800 text-sm">Low Stock Alert</p><p class="text-xs text-gray-500 mt-1">5 products below minimum stock</p><p class="text-[10px] text-gray-400 mt-2">2 hours ago</p></div>
+                                    </div>
+                                </div>
+                                <div class="p-4 border-b border-violet-50 hover:bg-violet-50 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600"><i class="fas fa-check-circle"></i></div>
+                                        <div class="flex-1"><p class="font-semibold text-gray-800 text-sm">New Order</p><p class="text-xs text-gray-500 mt-1">#ORD-001234 - Mohammad Ali</p><p class="text-[10px] text-gray-400 mt-2">5 minutes ago</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="hidden sm:flex p-3 rounded-xl hover:bg-violet-100 text-gray-500 items-center gap-2 text-sm transition-all"><i class="fas fa-globe"></i><span class="hidden lg:inline">EN</span></button>
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center gap-2 p-1.5 rounded-2xl hover:bg-violet-100 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg shadow-violet-500/20">র</div>
+                        </button>
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-violet-100 py-2 z-50">
+                            <div class="px-5 py-3 border-b border-violet-100"><p class="font-bold text-gray-800">রাকিব হাসান</p><p class="text-xs text-gray-500">rakib@posdessing.com</p></div>
+                            <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html" class="dropdown-item"><i class="fas fa-gear"></i> Settings</a>
+                            <div class="border-t border-violet-100 my-1"></div>
+                            <a href="#" class="dropdown-item text-red-500 hover:bg-red-50"><i class="fas fa-right-from-bracket"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="mainContent" class="flex-1 p-4 lg:p-6 page-enter">
+            <!-- Page Header -->
+            <div class="mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">ইনভেন্টরি</h1>
+                        <p class="text-gray-500 mt-1">পণ্যের স্টক ও ইনভেন্টরি ম্যানেজমেন্ট</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="btn-secondary"><i class="fas fa-file-export"></i> এক্সপোর্ট</button>
+                        <button onclick="openModal('addStockModal')" class="btn-primary"><i class="fas fa-plus"></i> স্টক যোগ করুন</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="stat-card">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="stat-icon bg-violet-100 text-violet-600"><i class="fas fa-boxes-stacked"></i></div>
+                            <div class="stat-value mt-3">২,৪৫০</div>
+                            <div class="stat-label">মোট আইটেম</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="stat-icon bg-emerald-100 text-emerald-600"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-value mt-3">২,২০০</div>
+                            <div class="stat-label">ইন স্টক</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="stat-icon bg-amber-100 text-amber-600"><i class="fas fa-triangle-exclamation"></i></div>
+                            <div class="stat-value mt-3">১৫০</div>
+                            <div class="stat-label">লো স্টক</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="stat-icon bg-red-100 text-red-600"><i class="fas fa-times-circle"></i></div>
+                            <div class="stat-value mt-3">১০০</div>
+                            <div class="stat-label">স্টক আউট</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-6">
+                <div class="card-body">
+                    <div class="flex flex-col lg:flex-row gap-4">
+                        <div class="search-box flex-1">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="পণ্য, SKU বা বারকোড খুঁজুন..." class="w-full">
+                        </div>
+                        <select class="input w-auto">
+                            <option>সব ক্যাটেগরি</option>
+                            <option>শার্ট</option>
+                            <option>প্যান্ট</option>
+                            <option>জুতা</option>
+                        </select>
+                        <select class="input w-auto">
+                            <option>সব ব্রাঞ্চ</option>
+                            <option>মূল ব্রাঞ্চ</option>
+                            <option>উত্তরা শাখা</option>
+                        </select>
+                        <select class="input w-auto">
+                            <option>সব স্ট্যাটাস</option>
+                            <option>ইন স্টক</option>
+                            <option>লো স্টক</option>
+                            <option>স্টক আউট</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="card">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" class="rounded border-gray-300"></th>
+                                <th>পণ্য</th>
+                                <th>SKU</th>
+                                <th>ক্যাটেগরি</th>
+                                <th>স্টক</th>
+                                <th>মিনিমাম</th>
+                                <th>প্রাইস</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox" class="rounded border-gray-300"></td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-violet-100 flex items-center justify-center text-violet-600"><i class="fas fa-shirt"></i></div>
+                                        <div><p class="font-medium text-gray-800">গার্মিক্স শার্ট</p><p class="text-xs text-gray-500">GM-001</p></div>
+                                    </div>
+                                </td>
+                                <td class="font-mono text-sm">GM-001</td>
+                                <td><span class="badge badge-info">শার্ট</span></td>
+                                <td class="font-semibold">৫০০</td>
+                                <td class="text-gray-500">২০</td>
+                                <td class="font-semibold">৳৮৫০</td>
+                                <td><span class="badge badge-success">ইন স্টক</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600" title="এডিট"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-emerald-600" title="স্টক যোগ"><i class="fas fa-plus"></i></button>
+                                        <button class="btn-icon text-gray-400" title="হিস্ট্রি"><i class="fas fa-clock-rotate-left"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="bg-amber-50/50">
+                                <td><input type="checkbox" class="rounded border-gray-300"></td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600"><i class="fas fa-shirt"></i></div>
+                                        <div><p class="font-medium text-gray-800">কটন টি-শার্ট</p><p class="text-xs text-gray-500">CT-003</p></div>
+                                    </div>
+                                </td>
+                                <td class="font-mono text-sm">CT-003</td>
+                                <td><span class="badge badge-info">শার্ট</span></td>
+                                <td class="font-semibold text-amber-600">১২</td>
+                                <td class="text-gray-500">২০</td>
+                                <td class="font-semibold">৳৫৫০</td>
+                                <td><span class="badge badge-warning">লো স্টক</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-emerald-600"><i class="fas fa-plus"></i></button>
+                                        <button class="btn-icon text-gray-400"><i class="fas fa-clock-rotate-left"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="bg-red-50/30">
+                                <td><input type="checkbox" class="rounded border-gray-300"></td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-cyan-100 flex items-center justify-center text-cyan-600"><i class="fas fa-shoe-prints"></i></div>
+                                        <div><p class="font-medium text-gray-800">স্পোর্টস জুতা</p><p class="text-xs text-gray-500">SP-006</p></div>
+                                    </div>
+                                </td>
+                                <td class="font-mono text-sm">SP-006</td>
+                                <td><span class="badge badge-info">জুতা</span></td>
+                                <td class="font-semibold text-red-600">০</td>
+                                <td class="text-gray-500">১০</td>
+                                <td class="font-semibold">৳১৮০০</td>
+                                <td><span class="badge badge-danger">স্টক আউট</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-emerald-600"><i class="fas fa-plus"></i></button>
+                                        <button class="btn-icon text-gray-400"><i class="fas fa-clock-rotate-left"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="rounded border-gray-300"></td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600"><i class="fas fa-person"></i></div>
+                                        <div><p class="font-medium text-gray-800">জিন্স প্যান্ট</p><p class="text-xs text-gray-500">JN-004</p></div>
+                                    </div>
+                                </td>
+                                <td class="font-mono text-sm">JN-004</td>
+                                <td><span class="badge badge-primary">প্যান্ট</span></td>
+                                <td class="font-semibold">১০০</td>
+                                <td class="text-gray-500">১৫</td>
+                                <td class="font-semibold">৳১২০০</td>
+                                <td><span class="badge badge-success">ইন স্টক</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-emerald-600"><i class="fas fa-plus"></i></button>
+                                        <button class="btn-icon text-gray-400"><i class="fas fa-clock-rotate-left"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="rounded border-gray-300"></td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-rose-100 flex items-center justify-center text-rose-600"><i class="fas fa-person"></i></div>
+                                        <div><p class="font-medium text-gray-800">চিনো প্যান্ট</p><p class="text-xs text-gray-500">CH-005</p></div>
+                                    </div>
+                                </td>
+                                <td class="font-mono text-sm">CH-005</td>
+                                <td><span class="badge badge-primary">প্যান্ট</span></td>
+                                <td class="font-semibold">৭৫</td>
+                                <td class="text-gray-500">১৫</td>
+                                <td class="font-semibold">৳৯৫০</td>
+                                <td><span class="badge badge-success">ইন স্টক</span></td>
+                                <td>
+                                    <div class="flex items-center gap-1">
+                                        <button class="btn-icon text-violet-600"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-icon text-emerald-600"><i class="fas fa-plus"></i></button>
+                                        <button class="btn-icon text-gray-400"><i class="fas fa-clock-rotate-left"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination -->
+                <div class="px-5 py-4 border-t border-gray-100 flex items-center justify-between">
+                    <p class="text-sm text-gray-500">দেখাচ্ছে ১-৫ / ১০০ টি আইটেম</p>
+                    <div class="flex items-center gap-1">
+                        <button class="paginate-btn disabled"><i class="fas fa-chevron-left"></i></button>
+                        <button class="paginate-btn active">১</button>
+                        <button class="paginate-btn">২</button>
+                        <button class="paginate-btn">৩</button>
+                        <span class="px-2 text-gray-400">...</span>
+                        <button class="paginate-btn">১০</button>
+                        <button class="paginate-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Stock Modal -->
+    <div id="addStockModal" class="modal-overlay hidden">
+        <div class="modal max-w-lg">
+            <div class="modal-header">
+                <h3 class="text-lg font-semibold text-gray-800">স্টক যোগ করুন</h3>
+                <button onclick="closeModal('addStockModal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body space-y-4">
+                <div>
+                    <label class="label">পণ্য সিলেক্ট করুন</label>
+                    <select class="input">
+                        <option value="">পণ্য নির্বাচন করুন</option>
+                        <option>গার্মিক্স শার্ট (GM-001)</option>
+                        <option>পলিয়েস্টার শার্ট (PL-002)</option>
+                        <option>কটন টি-শার্ট (CT-003)</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="label">পরিমাণ</label>
+                        <input type="number" class="input" placeholder="১০০">
+                    </div>
+                    <div>
+                        <label class="label">ইউনিট কস্ট</label>
+                        <input type="number" class="input" placeholder="৫০০">
+                    </div>
+                </div>
+                <div>
+                    <label class="label">রেফারেন্স নম্বর</label>
+                    <input type="text" class="input" placeholder="PO-2025-001">
+                </div>
+                <div>
+                    <label class="label">নোট</label>
+                    <textarea class="input" rows="2" placeholder="অতিরিক্ত তথ্য..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('addStockModal')" class="btn-secondary">বাতিল</button>
+                <button class="btn-success"><i class="fas fa-plus mr-2"></i> স্টক যোগ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: #64748b; font-weight: 500; transition: all 0.2s; }
+        .nav-item:hover { background: #ede9fe; color: #7c3aed; }
+        .nav-item.active { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #64748b; transition: all 0.2s; }
+        .dropdown-item:hover { background: #ede9fe; color: #7c3aed; }
+        @media (max-width: 1023px) { .sidebar { position: fixed; } .sidebar.open { transform: translateX(0) !important; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .animate-slide-up { animation: slideUp 0.3s ease-out; }
+        .paginate-btn { @apply px-3 py-1.5 rounded-lg text-sm font-medium bg-gray-100 hover:bg-violet-100 text-gray-600 hover:text-violet-700 transition-all; }
+        .paginate-btn.active { @apply bg-violet-600 text-white; }
+        .paginate-btn.disabled { @apply opacity-50 cursor-not-allowed; }
+    </style>
+
+    <script>
+        $('#sidebarToggle, #sidebarClose').on('click', function() {
+            $('#sidebar').toggleClass('-translate-x-full');
+            $('#sidebarOverlay').toggleClass('hidden');
+        });
+        $('#sidebarOverlay').on('click', function() {
+            $('#sidebar').addClass('-translate-x-full');
+            $(this).addClass('hidden');
+        });
+        $('#userMenuBtn').on('click', function(e) { e.stopPropagation(); $('#userDropdown').toggleClass('hidden'); });
+        $(document).on('click', function() { $('#userDropdown').addClass('hidden'); });
+        $('#notifBtn').on('click', function(e) { e.stopPropagation(); $('#notifDropdown').toggleClass('hidden'); });
+        $(document).on('click', function() { $('#notifDropdown').addClass('hidden'); });
+        function openModal(id) { $('#' + id).removeClass('hidden').addClass('flex'); $('body').addClass('overflow-hidden'); }
+        function closeModal(id) { $('#' + id).addClass('hidden').removeClass('flex'); $('body').removeClass('overflow-hidden'); }
+        function showToast(message, type) {
+            if (!type) type = 'info';
+            const colors = { info: 'violet', success: 'emerald', warning: 'amber', error: 'red' };
+            const icons = { info: 'fa-info-circle', success: 'fa-check-circle', warning: 'fa-exclamation-triangle', error: 'fa-times-circle' };
+            const color = colors[type] || 'violet';
+            const $toast = $(`
+                <div class="fixed bottom-24 right-5 bg-white rounded-2xl shadow-2xl border border-violet-100 p-4 flex items-center gap-3 z-[100] animate-slide-up">
+                    <div class="w-10 h-10 rounded-xl bg-${color}-100 flex items-center justify-center text-${color}-600">
+                        <i class="fas ${icons[type]}"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-800">${message}</p>
+                </div>
+            `);
+            $('body').append($toast);
+            setTimeout(() => $toast.fadeOut(300, function() { $(this).remove(); }), 3000);
+        }
+        $(document).on('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'f') { e.preventDefault(); $('input[type="text"]').first().focus(); }
+            if (e.key === 'F1') { e.preventDefault(); window.location.href = 'pos.html'; }
+            if (e.key === 'Escape') { $('.fixed').addClass('hidden').removeClass('flex'); $('body').removeClass('overflow-hidden'); }
+        });
+    </script>
+</body>
+</html>

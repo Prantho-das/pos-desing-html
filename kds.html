@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কিচেন ডিসপ্লে সিস্টেম - PosDessing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/pos.css">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { violet: { 50: '#F5F3FF', 100: '#EDE9FE', 200: '#DDD6FE', 300: '#C4B5FD', 400: '#A78BFA', 500: '#8B5CF6', 600: '#7C3AED', 700: '#6D28D9', 800: '#5B21B6', 900: '#4C1D95' } } } } }
+    </script>
+    <style>
+        .kds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .order-card { transition: all 0.3s ease; }
+        .order-card.new { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- KDS Header -->
+    <header class="bg-gray-800 border-b border-gray-700 px-4 py-3">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-fire text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg">কিচেন ডিসপ্লে</h1>
+                        <p class="text-xs text-gray-400">অর্ডার ম্যানেজমেন্ট</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-orange-500" id="pendingCount">৫</p>
+                    <p class="text-xs text-gray-400">পেন্ডিং</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-emerald-500" id="completedCount">১২</p>
+                    <p class="text-xs text-gray-400">সম্পন্ন</p>
+                </div>
+                <div class="px-4 py-2 bg-gray-700 rounded-lg">
+                    <p class="text-lg font-bold" id="kdsTime">১২:৪৫:৩০</p>
+                </div>
+                <button class="px-4 py-2 bg-orange-500 hover:bg-orange-600 rounded-lg font-medium flex items-center gap-2">
+                    <i class="fas fa-gear"></i> সেটিংস
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Tabs -->
+    <div class="bg-gray-800 px-4 py-3 border-b border-gray-700">
+        <div class="flex gap-2">
+            <button class="px-4 py-2 bg-orange-500 text-white rounded-lg font-medium">নতুন (৫)</button>
+            <button class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium">প্রসেসিং (৩)</button>
+            <button class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium">রেডি (২)</button>
+            <button class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium">সব দেখুন</button>
+        </div>
+    </div>
+
+    <!-- KDS Grid -->
+    <main class="p-4">
+        <div class="kds-grid">
+            <!-- Order Card 1 - New -->
+            <div class="order-card new bg-gray-800 rounded-xl p-4 border-l-4 border-orange-500">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center font-bold text-lg">০১</span>
+                        <div>
+                            <p class="font-bold text-lg">#ORD-001234</p>
+                            <p class="text-xs text-gray-400">টেবিল ০৫ • ২ মিনিট আগে</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-orange-500 rounded-full text-sm font-medium">নতুন</span>
+                </div>
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-orange-500">1x</span>
+                            <span>বিরিয়ানি</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button class="w-8 h-8 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-sm"><i class="fas fa-check"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-orange-500">2x</span>
+                            <span>চিকেন কারি</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button class="w-8 h-8 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-sm"><i class="fas fa-check"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-orange-500">3x</span>
+                            <span>সফট ড্রিংকস</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <button class="w-8 h-8 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-sm"><i class="fas fa-check"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 rounded-lg font-medium flex items-center justify-center gap-2">
+                        <i class="fas fa-check"></i> কমপ্লিট
+                    </button>
+                    <button class="py-3 px-4 bg-gray-700 hover:bg-gray-600 rounded-lg">
+                        <i class="fas fa-volume-mute"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Card 2 - Processing -->
+            <div class="order-card bg-gray-800 rounded-xl p-4 border-l-4 border-blue-500">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-lg">০২</span>
+                        <div>
+                            <p class="font-bold text-lg">#ORD-001235</p>
+                            <p class="text-xs text-gray-400">টেবিল ০৮ • ৫ মিনিট আগে</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-500 rounded-full text-sm font-medium">প্রসেসিং</span>
+                </div>
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg line-through opacity-50">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-emerald-500">1x</span>
+                            <span>পোলাও</span>
+                        </div>
+                        <i class="fas fa-check-circle text-emerald-500"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-blue-500">1x</span>
+                            <span>গরুর মাংস</span>
+                        </div>
+                        <button class="w-8 h-8 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-sm"><i class="fas fa-check"></i></button>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg line-through opacity-50">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-emerald-500">1x</span>
+                            <span>সালাদ</span>
+                        </div>
+                        <i class="fas fa-check-circle text-emerald-500"></i>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 rounded-lg font-medium flex items-center justify-center gap-2">
+                        <i class="fas fa-check"></i> কমপ্লিট
+                    </button>
+                    <button class="py-3 px-4 bg-gray-700 hover:bg-gray-600 rounded-lg">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Card 3 - Ready -->
+            <div class="order-card bg-gray-800 rounded-xl p-4 border-l-4 border-emerald-500">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center font-bold text-lg">০৩</span>
+                        <div>
+                            <p class="font-bold text-lg">#ORD-001236</p>
+                            <p class="text-xs text-gray-400">টেবিল ০২ • ৮ মিনিট আগে</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-emerald-500 rounded-full text-sm font-medium">রেডি</span>
+                </div>
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg line-through opacity-50">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-emerald-500">1x</span>
+                            <span>চিকেন পিৎজা</span>
+                        </div>
+                        <i class="fas fa-check-circle text-emerald-500"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg line-through opacity-50">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-emerald-500">2x</span>
+                            <span>কোক</span>
+                        </div>
+                        <i class="fas fa-check-circle text-emerald-500"></i>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button class="flex-1 py-3 bg-violet-600 hover:bg-violet-700 rounded-lg font-medium flex items-center justify-center gap-2">
+                        <i class="fas fa-bell"></i> সার্ভ করুন
+                    </button>
+                    <button class="py-3 px-4 bg-gray-700 hover:bg-gray-600 rounded-lg">
+                        <i class="fas fa-print"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Card 4 - New -->
+            <div class="order-card new bg-gray-800 rounded-xl p-4 border-l-4 border-orange-500">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center font-bold text-lg">০৪</span>
+                        <div>
+                            <p class="font-bold text-lg">#ORD-001237</p>
+                            <p class="text-xs text-gray-400">টেবিল ১২ • ১ মিনিট আগে</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-orange-500 rounded-full text-sm font-medium">নতুন</span>
+                </div>
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-orange-500">1x</span>
+                            <span>নাচুড়ি কাবাব</span>
+                        </div>
+                        <button class="w-8 h-8 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-sm"><i class="fas fa-check"></i></button>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-700 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-orange-500">2x</span>
+                            <span>ফিরনি</span>
+                        </div>
+                        <button class="w-8 h-8 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-sm"><i class="fas fa-check"></i></button>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button class="flex-1 py-3 bg-blue-500 hover:bg-blue-600 rounded-lg font-medium flex items-center justify-center gap-2">
+                        <i class="fas fa-fire"></i> স্টার্ট কুকিং
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            document.getElementById('kdsTime').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
